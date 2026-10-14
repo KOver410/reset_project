@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RE:SET ADHD</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="RE:SET – Nhìn sâu để hiểu đúng về ADHD. Minigame Mở khóa hệ thống, cẩm nang RE:FOCUS và chuỗi bài ADHD 101.">
+<meta property="og:title" content="RE:SET – Nhìn sâu để hiểu đúng về ADHD">
+<meta property="og:description" content="Biết đến ADHD không đồng nghĩa với hiểu đúng về ADHD. Chơi minigame Mở khóa hệ thống và đọc cẩm nang RE:FOCUS.">
+<meta name="theme-color" content="#1B2459">
+<link rel="icon" type="image/png" href="assets/logo-nav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/motion.css">
+<script src="js/config.js"></script>
+<script>
+/* bật lớp .motion sớm để phần tử chờ reveal không bị "nháy"; nếu JS lỗi thì tự gỡ sau 2.5s */
+(function(d){var force=typeof CONFIG!=="undefined"&&CONFIG.motion==="always";if(force)d.classList.add("force-motion");if(force||!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion");setTimeout(function(){if(!(window.RESET&&RESET.fx))d.classList.remove("motion")},2500)}})(document.documentElement);
+</script>
+</head>
+<body>
+
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <a href="#top" aria-label="RE:SET – về đầu trang"><img src="assets/logo-nav.png" alt="RE:SET – Nhìn sâu để hiểu đúng về ADHD" width="150" height="46"></a>
+    <nav class="main" aria-label="Điều hướng chính">
+      <a href="#minigame">Minigame</a><a href="#refocus">RE:FOCUS</a><a href="#renews">RE:NEWS</a><a href="#about">Về RE:SET</a>
+      <span class="nav-ink" id="nav-ink" aria-hidden="true"></span>
+    </nav>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mobnav" aria-label="Mở menu điều hướng">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path id="burger-ic" d="M4 7h16M4 12h16M4 17h10"></path></svg>
+    </button>
+  </div>
+  <nav class="mob" id="mobnav" aria-label="Điều hướng chính (điện thoại)">
+    <a href="#minigame">Mở khóa hệ thống<span>Minigame</span></a>
+    <a href="#refocus">RE:FOCUS<span>Cẩm nang</span></a>
+    <a href="#renews">RE:NEWS<span>Bài viết</span></a>
+    <a href="#about">Về RE:SET<span>Dự án</span></a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="top" class="card paper hero">
+  <svg class="hero-yarn" data-parallax="-0.18" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="none" fill="none" stroke-linecap="round">
+    <path pathLength="1" d="M-40 470 C 140 380, 260 560, 420 480 S 640 300, 760 420 S 980 600, 1240 380" stroke="#F2B8B0" stroke-width="10" opacity=".55"></path>
+    <path pathLength="1" d="M-40 520 C 180 600, 300 380, 520 470 S 820 620, 980 470 S 1160 300, 1260 360" stroke="#A9C6EC" stroke-width="10" opacity=".55"></path>
+  </svg>
+  <div class="hero-grid">
+    <div style="flex:1 1 460px" data-reveal-stagger="90" data-reveal-delay="80">
+      <div><div class="adhd-box" data-parallax="0.06"><div class="adhd">ADHD</div></div></div>
+      <p class="mono" style="margin:10px 0 0;font-size:13px;color:var(--navy)">Attention-Deficit/Hyperactivity Disorder</p>
+      <p style="margin:2px 0 0;font-family:var(--f-head);font-weight:700;font-size:26px;text-transform:uppercase;color:var(--red);letter-spacing:.02em">Rối loạn tăng động giảm chú ý</p>
+      <h1>Nhìn sâu để hiểu đúng về ADHD</h1>
+      <p style="margin:18px 0 0;max-width:54ch;font-size:17px">Biết đến ADHD không đồng nghĩa với hiểu đúng về ADHD. RE:SET giúp bạn phân biệt giữa một biểu hiện, việc đánh giá và chẩn đoán, trước khi vội gắn nhãn cho bản thân.</p>
+      <div class="cta" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
+        <a href="#minigame" class="btn btn-navy lift">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 7.5-2"></path></svg>
+          Bắt đầu mở khóa hệ thống</a>
+        <a href="#refocus" class="btn btn-light lift">Đọc cẩm nang RE:FOCUS</a>
+      </div>
+    </div>
+    <div style="flex:1 1 420px" data-reveal-stagger="110" data-reveal-delay="260">
+      <h2 class="mono" style="margin:0;font-weight:400;font-size:22px;color:var(--red)">Mạng xã hội nói gì về ADHD ?</h2>
+      <p style="margin:2px 0 16px;font-size:14px;color:var(--muted)">Chạm vào một từ để xem khoa học nói gì.</p>
+      <div class="cloud" id="cloud">
+        <svg viewBox="57 37 880 505" role="img" aria-label="Đám mây từ khóa: những điều mạng xã hội hay nói về ADHD">
+          <text data-k="tuchandoan" x="179" y="350" font-size="122">TỰ CHẨN ĐOÁN</text>
+          <text data-k="trihoan" x="238" y="220" font-size="112">TRÌ HOÃN</text>
+          <text data-k="muthoigian" x="454" y="453" font-size="78">MÙ THỜI GIAN</text>
+          <text data-k="tangdong" x="129" y="483" font-size="76">TĂNG ĐỘNG</text>
+          <text data-k="truoc12" x="620" y="220" font-size="60">TRƯỚC 12 TUỔI</text>
+          <text data-k="kietsuc" x="0" y="0" transform="translate(891 414) rotate(-90)" font-size="56">KIỆT SỨC</text>
+          <text data-k="5tab" x="498" y="499" font-size="50">5 TAB 1 LÚC</text>
+          <text data-k="bocdong" x="0" y="0" transform="translate(154 397) rotate(-90)" font-size="46">BỐC ĐỒNG</text>
+          <text data-k="khongchuy" x="308" y="119" font-size="44">KHÔNG CHÚ Ý</text>
+          <text data-k="quatai" x="0" y="0" transform="translate(227 218) rotate(-90)" font-size="42">QUÁ TẢI</text>
+          <text data-k="nambep" x="566" y="95" font-size="36">NẰM BẸP TRÊN GIƯỜNG</text>
+          <text data-k="dopamine" x="0" y="0" transform="translate(931 361) rotate(-90)" font-size="38">DOPAMINE</text>
+          <text data-k="dadang" x="670" y="147" font-size="34">ĐA DẠNG THẦN KINH</text>
+          <text data-k="taptrung" x="725" y="487" font-size="36">TẬP TRUNG</text>
+          <text data-k="buongtha" x="0" y="0" transform="translate(96 439) rotate(-90)" font-size="34">BUÔNG THẢ</text>
+          <text data-k="kiennhan" x="0" y="0" transform="translate(104 280) rotate(-90)" font-size="32">KIÊN NHẪN</text>
+          <text data-k="luoi" x="0" y="0" transform="translate(470 525) rotate(-90)" font-size="36">LƯỜI</text>
+          <text data-k="luongcuc" x="475" y="529" font-size="30">RỐI LOẠN LƯỠNG CỰC</text>
+          <text data-k="loau" x="126" y="529" font-size="27">RỐI LOẠN LO ÂU VÀ TRẦM CẢM</text>
+          <text data-k="teliet" x="134" y="69" font-size="25">TÊ LIỆT TRƯỚC QUÁ NHIỀU LỰA CHỌN</text>
+        </svg>
+      </div>
+      <div class="winbox">
+        <div class="winbar"><span class="dot" style="background:var(--red)"></span><span class="dot" style="background:#3E9B5F"></span><span class="mono" style="margin-left:6px;font-size:13px;font-weight:700;color:var(--navy)">Thực tế: <span id="word-label"></span></span></div>
+        <p id="word-note" aria-live="polite" style="margin:0;padding:14px 16px 16px;font-size:15px;min-height:96px"></p>
+      </div>
+    </div>
+  </div>
+  <p data-reveal class="mono" style="position:relative;margin:36px 0 0;max-width:92ch;font-size:12.5px;line-height:1.6;color:var(--muted)"><span style="color:var(--red)">*</span>Lưu ý: những trải nghiệm và dấu hiệu trên trang này không nhằm đánh giá hay gắn nhãn bạn có ADHD hay không. Nếu có các dấu hiệu nghi ngờ, hãy gặp bác sĩ để được chẩn đoán chính xác.</p>
+</section>
+
+<!-- MINIGAME -->
+<section id="minigame" class="card paper" data-reveal="section">
+  <div class="sec-head" data-reveal-stagger="120">
+    <div>
+      <h2 class="h-sec">Mở khóa hệ thống</h2>
+      <p class="lead">Năm thử thách dựa trên trải nghiệm của chính bạn. Mỗi thử thách mở khóa một phần thông tin về cách các chuyên gia nhìn vào bối cảnh, thời gian và mức độ ảnh hưởng.</p>
+    </div>
+    <p class="sec-note">Minigame không phải bài test, công cụ sàng lọc hay công cụ chẩn đoán ADHD.</p>
+  </div>
+  <div class="game" id="game" data-reveal="scale">
+    <div class="game-bar">
+      <div style="display:flex;align-items:center;gap:8px"><span class="dot" style="width:11px;height:11px;background:#E2575C"></span><span class="dot" style="width:11px;height:11px;background:#F2C14E"></span><span class="dot" style="width:11px;height:11px;background:#5DBB7E"></span><span class="mono" style="margin-left:8px;font-size:13px">reset://mo-khoa-he-thong</span></div>
+      <span class="mono" id="progress" style="font-size:13px;color:var(--sky)"></span>
+    </div>
+    <div class="game-body" id="game-body" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- RE:FOCUS -->
+<section id="refocus" class="card paper" data-reveal="section">
+  <div class="sec-head" data-reveal-stagger="120">
+    <div>
+      <h2 class="h-sec">RE:FOCUS</h2>
+      <p class="lead">Cẩm nang kiến thức nền tảng về ADHD: ADHD là gì, có những dạng nào, đâu là hiểu lầm, và khi nào, ở đâu có thể tìm kiếm hỗ trợ.</p>
+    </div>
+    <p class="sec-note" style="max-width:36ch;color:var(--muted)">Phiên bản web của cẩm nang in RE:FOCUS, phát tại các hoạt động offline của RE:SET.</p>
+  </div>
+  <div data-reveal class="gb-tabs" role="tablist" aria-label="Các phần của cẩm nang" id="gb-tabs"></div>
+  <div class="gb-frame" data-reveal="scale" style="--d:120ms"><div class="gb-panel" role="tabpanel" id="gb-panel"></div></div>
+</section>
+
+<!-- RE:NEWS -->
+<section id="renews" class="card paper" data-reveal="section">
+  <div class="sec-head" style="gap:16px 32px" data-reveal-stagger="120">
+    <div>
+      <h2 class="h-sec">RE:NEWS</h2>
+      <p class="lead" style="max-width:56ch">Những bài viết ngắn, trực quan trong chuỗi ADHD 101.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px" id="news-filters"></div>
+  </div>
+  <div class="news" id="news"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="card paper" data-reveal="section">
+  <div style="display:flex;flex-wrap:wrap;gap:36px 56px">
+    <div style="flex:1 1 440px;min-width:0" data-reveal-stagger="100">
+      <img src="assets/logo-full.png" alt="Logo RE:SET – Hiểu sâu để nhìn đúng về ADHD" width="280" height="109" style="display:block;width:280px;max-width:100%;height:auto;margin:0 0 18px -6px">
+      <h2 class="h-sec">Về RE:SET</h2>
+      <p class="lead" style="margin-top:14px">RE:SET ra đời từ thực tế ADHD ngày càng được nhắc đến trên mạng xã hội. Nhưng biết đến ADHD không đồng nghĩa với hiểu đúng về ADHD, đặc biệt khi những thông tin ngắn và thiếu đầy đủ có thể khiến người trẻ dễ tự đối chiếu và gắn nhãn cho bản thân.</p>
+      <div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+        <div class="box-w"><h3 style="margin:0;font-family:var(--f-head);font-weight:800;font-size:26px;color:var(--red)">Sứ mệnh</h3><p style="margin:6px 0 0;font-size:15px">Cung cấp cho người trẻ những thông tin khoa học, dễ hiểu và có trách nhiệm về ADHD, từ đó giảm định kiến và hạn chế việc tự gắn nhãn dựa trên những biểu hiện đơn lẻ.</p></div>
+        <div class="box-w"><h3 style="margin:0;font-family:var(--f-head);font-weight:800;font-size:26px;color:var(--red)">Tầm nhìn</h3><p style="margin:6px 0 0;font-size:15px">Một không gian để người trẻ hiểu đúng về ADHD, biết phân biệt giữa biểu hiện, đánh giá và chẩn đoán, và biết tìm kiếm sự hỗ trợ phù hợp khi cần.</p></div>
+      </div>
+    </div>
+    <div class="values" style="flex:1 1 380px;min-width:0" data-reveal-stagger="130" data-reveal-delay="150" data-reveal-type="right">
+      <div><b>RE-THINK</b><p>Suy nghĩ lại những điều mình tưởng đã biết về ADHD.</p></div>
+      <div><b>RE-ACT</b><p>Thay đổi cách nhìn và cách phản ứng, với chính mình và với người khác.</p></div>
+      <div><b style="color:var(--red)">RE-FOCUS</b><p>Tập trung vào thông tin đáng tin cậy và hướng hỗ trợ phù hợp.</p></div>
+    </div>
+  </div>
+  <div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:24px">
+    <div style="flex:999 1 460px;min-width:0">
+      <h3 style="margin:0 0 12px;font-family:var(--f-head);font-weight:700;font-size:26px;color:var(--navy)">Cố vấn chuyên môn</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px" data-reveal-stagger="90">
+        <div class="adv"><b>ThS. Vũ Anh Quân</b>Cố vấn chuyên môn</div>
+        <div class="adv"><b>ThS. Lại Đăng Hiếu</b>Cố vấn chuyên môn</div>
+        <div class="adv"><b>Nguyễn Ngọc Ánh</b>Chuyên viên tâm lý, Viện Tâm lý Việt-Pháp</div>
+      </div>
+    </div>
+    <div style="flex:1 1 300px;min-width:0">
+      <h3 style="margin:0 0 12px;font-family:var(--f-head);font-weight:700;font-size:26px;color:var(--navy)">Theo dõi RE:SET</h3>
+      <div style="display:flex;flex-direction:column;gap:8px" data-reveal-stagger="90">
+        <a id="fb-link" href="#about" class="soc lift" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h2.5l.5-4h-3V7.5A.5.5 0 0 1 13.5 7H15z"></path></svg>
+          Facebook: RE:SET – Nhìn sâu để hiểu đúng về ADHD</a>
+        <a id="tt-link" href="https://www.tiktok.com/@reset.adhd.project" class="soc lift" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M14 3c.5 2.6 2.4 4.4 5 4.6"></path></svg>
+          TikTok: @reset.adhd.project</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px" data-reveal-stagger="120">
+    <div>
+      <div style="font-family:var(--f-head);font-weight:800;font-size:clamp(44px,6vw,72px);line-height:.95;color:var(--cream);text-transform:uppercase">RE:SET cảm ơn</div>
+      <p style="margin:10px 0 0;font-size:14px">Dự án truyền thông về ADHD của sinh viên FPT University.</p>
+    </div>
+    <p class="mono" style="margin:0;max-width:52ch;font-size:12.5px;line-height:1.6;color:var(--sky)">Nội dung trên trang nhằm cung cấp thông tin, không thay thế cho đánh giá hoặc chẩn đoán chuyên môn. Không có bài test online nào thay thế được quy trình đánh giá lâm sàng.</p>
+  </div>
+</footer>
+
+<button type="button" class="to-top" id="to-top" aria-label="Lên đầu trang">
+  <svg class="ring" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle class="ring-bg" cx="28" cy="28" r="25" stroke-width="3"></circle><circle class="ring-fg" cx="28" cy="28" r="25" stroke-width="3" pathLength="1" stroke-linecap="round"></circle></svg>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+</button>
+
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/game.js"></script>
+<script src="js/guidebook.js"></script>
+<script src="js/news.js"></script>
+<script src="js/smooth-scroll.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

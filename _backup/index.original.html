@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RE:SET ADHD</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="RE:SET – Nhìn sâu để hiểu đúng về ADHD. Minigame Mở khóa hệ thống, cẩm nang RE:FOCUS và chuỗi bài ADHD 101.">
+<meta property="og:title" content="RE:SET – Nhìn sâu để hiểu đúng về ADHD">
+<meta property="og:description" content="Biết đến ADHD không đồng nghĩa với hiểu đúng về ADHD. Chơi minigame Mở khóa hệ thống và đọc cẩm nang RE:FOCUS.">
+<meta name="theme-color" content="#1B2459">
+<link rel="icon" type="image/png" href="assets/logo-nav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: RE:SET booth panels — navy ground, cream dotted "paper" sections with sky-blue top rails, folder tabs, red dashed frames */
+:root{
+  --navy:#24307A; --ink:#1B2459; --red:#C1272D; --red-dk:#9E1F24; --cream:#FCF9E3; --paper:#FFFDF3;
+  --sky:#BFD3EE; --sky-2:#7FA2D6; --sky-hot:#A8C5EC; --muted:#3A447F; --pink:#FBE9E6; --wall:#F2EBC8;
+  --f-head:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,sans-serif;
+  --f-mono:"Space Mono","Courier New",monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ink);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+a{color:var(--navy)}a:hover{color:var(--red)}
+button,textarea{font-family:inherit}
+button{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+img{max-width:100%}
+.paper{background-color:var(--cream);background-image:radial-gradient(rgba(36,48,122,.07) 1px,transparent 1.3px),radial-gradient(rgba(193,39,45,.05) 1px,transparent 1.3px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+.lift{transition:transform .15s ease,background-color .15s ease,color .15s ease,box-shadow .15s ease}
+.lift:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 3px 0 var(--navy)}
+.unlock{animation:unlock .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes unlock{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pulse{animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(193,39,45,.45)}80%,100%{box-shadow:0 0 0 18px rgba(193,39,45,0)}}
+.pop{animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{scale:.82;opacity:.3}to{scale:1;opacity:1}}
+.sway{animation-name:sway;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.tilt{transform:perspective(700px) rotateX(11deg);transform-origin:50% 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.hangslot:hover .tilt{transform:perspective(700px) rotateX(24deg) rotateY(-10deg)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* shared type */
+.h-sec{margin:0;font-family:var(--f-head);font-weight:800;font-size:clamp(40px,5vw,60px);line-height:1;text-transform:uppercase;color:var(--navy);text-wrap:balance}
+.h-3{margin:0;font-family:var(--f-head);font-weight:800;font-size:32px;line-height:1.05;color:var(--navy)}
+.mono{font-family:var(--f-mono)}
+.lead{margin:10px 0 0;max-width:60ch;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--navy);cursor:pointer}
+.btn-navy{background:var(--navy);color:var(--cream)}.btn-navy:hover{color:var(--cream)}
+.btn-light{background:var(--paper);color:var(--navy)}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red-dk)}
+.chip{min-height:44px;padding:9px 14px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;font-size:14.5px;line-height:1.25;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--cream);border-bottom:3px solid var(--sky)}
+.top-in{max-width:1312px;margin:0 auto;padding:10px max(20px,env(safe-area-inset-right,0px)) 10px max(20px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.top-in img{display:block;height:46px;width:auto}
+nav.main{display:flex;flex-wrap:wrap;gap:2px}
+nav.main a{color:var(--navy);text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:10px}
+nav.main a:hover{background:rgba(36,48,122,.08)}
+.burger{display:none;width:48px;height:48px;place-items:center;background:none;border:2px solid var(--navy);border-radius:12px;color:var(--navy);cursor:pointer}
+nav.mob{display:none}
+
+main{max-width:1312px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px}
+section.card{border-radius:28px;border-top:10px solid var(--sky);padding:clamp(28px,5vw,56px) clamp(16px,4vw,56px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:24px}
+.sec-head>div{min-width:0}
+.sec-note{margin:0;max-width:34ch;font-family:var(--f-mono);font-size:12.5px;color:var(--red-dk)}
+
+/* hero */
+#top{position:relative;overflow:hidden;padding:clamp(28px,5vw,64px) clamp(20px,5vw,64px) clamp(24px,4vw,40px)}
+.hero-yarn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid{position:relative;display:flex;flex-wrap:wrap;gap:40px 56px;align-items:flex-start}
+.hero-grid>div{min-width:0}
+.adhd-box{display:inline-block;border:3px dashed var(--red);border-radius:6px;padding:6px 22px 0}
+.adhd{font-family:var(--f-head);font-weight:800;font-size:clamp(96px,14vw,176px);line-height:.88;color:var(--red);letter-spacing:.01em}
+.hero h1{margin:28px 0 0;font-family:var(--f-head);font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1;text-transform:uppercase;color:var(--navy);max-width:14ch}
+.cloud{position:relative;width:100%}
+.cloud svg{display:block;width:100%;height:auto}
+.cloud text{font-family:var(--f-head);font-weight:700;transition:fill .15s}
+.hot-w{position:absolute;padding:0;border:0;border-radius:4px;cursor:pointer;background:transparent;transition:background-color .15s}
+.hot-w:hover{background:rgba(36,48,122,.08)}
+.hot-w[aria-pressed="true"]{background:rgba(193,39,45,.08)}
+.winbox{margin-top:16px;background:#fff;border:2px solid var(--navy);border-radius:14px;overflow:hidden}
+.winbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--sky);border-bottom:2px solid var(--navy)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+
+/* game shell */
+.game{background:var(--paper);border:3px solid var(--navy);border-radius:22px}
+.game-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 18px;background:var(--navy);color:var(--cream);border-radius:19px 19px 0 0}
+.game-body{padding:clamp(20px,4vw,40px)}
+.g-title{margin:0;font-family:var(--f-head);font-weight:800;font-size:36px;line-height:1.05;text-transform:uppercase;color:var(--navy)}
+.g-intro{margin:8px 0 22px;max-width:70ch}
+.yarnbar{position:relative;margin:0 4px 44px}
+.yarnbar svg{display:block;width:100%;height:auto}
+.yarn-top{position:absolute;left:0;top:0;transition:clip-path .8s cubic-bezier(.3,.7,.2,1)}
+.knot{position:absolute;top:50%;transform:translate(-50%,-22px);display:flex;flex-direction:column;align-items:center;gap:4px}
+.knot button{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:20px;border:3px solid var(--navy);background:var(--cream);color:var(--navy);cursor:default}
+.knot button.reached{border-color:var(--red);background:#fff;color:var(--red);cursor:pointer}
+.knot button.current{background:var(--red);color:#fff;box-shadow:0 0 0 4px rgba(193,39,45,.18);cursor:default}
+.knot span{font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--navy)}
+
+/* road map */
+.road{position:relative;margin-top:18px}
+.road>svg{position:absolute;inset:0;width:100%;height:100%}
+.road-grid{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.road-cell{position:relative;height:360px}
+.road-badge{position:absolute;padding:0;display:grid;place-items:center;cursor:pointer;border:3px solid var(--navy);background:var(--paper);color:var(--navy);border-radius:50%;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.road-badge.first{border-color:var(--red);background:var(--red);color:#fff}
+.road-badge.last{border-color:var(--red);background:var(--navy);color:var(--cream);border-radius:20px}
+.road-badge[aria-pressed="true"]{transform:scale(1.12);outline:4px solid rgba(193,39,45,.3);outline-offset:4px}
+.road-lock{position:absolute;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--navy);border:2px solid var(--cream);pointer-events:none}
+.road-tag{display:block;margin-bottom:3px;font-family:var(--f-mono);font-size:11px;font-weight:700;color:var(--muted)}
+.road-tag.hl{color:var(--red)}
+.road-t{display:block;font-family:var(--f-head);font-weight:800;font-size:21px;line-height:1;text-transform:uppercase;color:var(--navy)}
+.road-d{display:block;margin-top:3px;font-size:13px;line-height:1.35;color:var(--muted)}
+.ftab{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 4px;background:var(--sky-2);border-radius:10px 10px 0 0;font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--navy)}
+.preview{background:#fff;border:2px solid var(--navy);border-radius:0 16px 16px 16px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end}
+.lbl-red{margin:0;font-family:var(--f-mono);font-size:11.5px;font-weight:700;color:var(--red)}
+
+/* paper notes */
+.note{position:relative;flex:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0;border:0;background:transparent;text-align:left;touch-action:none;-webkit-user-select:none;user-select:none;color:var(--navy);cursor:grab;width:var(--w);height:var(--h);transform:rotate(var(--rot,0deg));transition:transform .3s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 6px 5px rgba(27,36,89,.28));-webkit-tap-highlight-color:transparent}
+.note.n-wall{margin:0 auto;transform:none;filter:drop-shadow(0 2px 1px rgba(27,36,89,.3))}
+.note.n-big{justify-content:flex-start;padding-top:var(--bigtop,40px)}
+.note.sel{outline:3px solid var(--red)!important;outline-offset:4px}
+.note.dragging{z-index:60;transition:none;cursor:grabbing;filter:drop-shadow(0 22px 16px rgba(27,36,89,.38))}
+.n-edge,.n-face{position:absolute;pointer-events:none}
+.n-edge{inset:0;background:var(--navy);clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%)}
+.n-face{inset:2px;background:var(--paper);clip-path:polygon(0 0,calc(100% - var(--c) + 1px) 0,100% calc(var(--c) - 1px),100% 100%,0 100%)}
+.n-ear{position:absolute;top:2px;right:2px;width:calc(var(--c) - 1px);height:calc(var(--c) - 1px);background:var(--ear);border-left:2px solid var(--navy);border-bottom:2px solid var(--navy);clip-path:polygon(0 0,0 100%,100% 100%);pointer-events:none}
+.n-hole{position:absolute;z-index:1;top:10px;left:50%;margin-left:-7px;width:14px;height:14px;border-radius:50%;background:#EDE5BF;border:2px solid var(--navy);box-shadow:inset 0 2px 2px rgba(27,36,89,.35)}
+.n-top{position:absolute;z-index:1;top:calc(var(--p) + 2px);left:calc(var(--p) + 2px);display:flex;align-items:center;gap:5px;pointer-events:none}
+.n-top i{width:var(--dot,8px);height:var(--dot,8px);border-radius:50%;background:#E2575C}
+.n-top i+i{background:#5DBB7E}
+.n-num{margin-left:3px;font-family:var(--f-mono);font-size:var(--nfs,11px);font-weight:700;color:var(--muted)}
+.n-label{position:relative;z-index:1;display:block;padding:0 calc(var(--p) + 2px) calc(var(--p) + 2px);font-family:var(--f-head);font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:.01em;font-size:var(--fs);pointer-events:none}
+.n-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:5px 4px;padding:10px 15px 0;pointer-events:none}
+.n-tag{display:inline-block;padding:3px 8px;border-radius:999px;font-family:var(--f-body);font-size:11px;font-weight:700;line-height:1.3;color:var(--navy);border:1.5px solid var(--navy)}
+.n-stamp{position:absolute;z-index:1;right:12px;bottom:12px;padding:2px 7px;border:2.5px solid var(--navy);border-radius:4px;font-family:var(--f-head);font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--navy);transform:rotate(-8deg);opacity:.9;pointer-events:none}
+.n-stamp.drop{border-color:var(--red);color:var(--red)}
+
+/* drop-target rings while carrying */
+#game[data-carry="note"] .ring-note,#game[data-carry="sticker"] .ring-sticker{outline:2px dashed var(--sky-2);outline-offset:3px}
+#game .hot .ring-note,#game .hot.ring-note,#game .hot.ring-sticker{outline:3px dashed var(--red)!important;outline-offset:3px}
+
+/* step 1 */
+.s1{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.wall{flex:999 1 600px;min-width:0;position:relative;padding:22px 18px 10px;background-color:var(--wall);border-radius:14px;box-shadow:inset 0 2px 10px rgba(27,36,89,.14)}
+.wall.hot{outline:3px dashed var(--red);outline-offset:3px}
+.wall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:6px 14px}
+.hangslot{position:relative;height:var(--slot,276px);z-index:1}
+.pin{position:absolute;z-index:3;top:0;left:50%;margin-left:-7px;width:14px;height:14px;border-radius:50%;background:var(--navy);box-shadow:inset -3px -3px 0 rgba(0,0,0,.28),0 3px 3px rgba(27,36,89,.35)}
+.sway-w{position:absolute;top:7px;left:0;right:0;bottom:0;transform-origin:50% 0}
+.strand{position:absolute;top:0;left:50%;margin-left:-1px;width:2px;border-radius:2px}
+.cast{position:absolute;left:50%;border-radius:4px;background:rgba(27,36,89,.24);filter:blur(10px);transform:translate(9px,18px);transition:opacity .2s}
+.ghost{position:absolute;left:50%;border:2px dashed rgba(36,48,122,.25);border-radius:3px;display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;color:rgba(36,48,122,.65)}
+.hand-wrap{flex:1 1 300px;min-width:0;position:sticky;top:90px}
+.hand-tab{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 5px;background:var(--sky-2);border-radius:10px 10px 0 0;font-family:var(--f-head);font-weight:800;font-size:19px;color:var(--navy)}
+.hand{background:var(--sky);border-radius:0 16px 16px 16px;padding:22px 12px 16px;min-height:300px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:24px 12px;align-items:flex-start;transition:background-color .2s}
+.hand-wrap.hot .hand{background:var(--sky-hot)}
+.hint-mono{margin:0;width:100%;align-self:center;text-align:center;font-family:var(--f-mono);font-size:12px;color:var(--navy)}
+
+/* zone steps */
+.zs{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.tray{flex:1 1 300px;min-width:0;position:sticky;top:90px;padding:14px 16px 20px;border:3px dashed var(--red);border-radius:8px;background:rgba(255,255,255,.55);transition:background-color .2s}
+.tray.hot{background:var(--pink)}
+.tray-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.tray-notes{display:flex;flex-wrap:wrap;gap:22px 12px;min-height:90px;align-items:flex-start}
+.small-btn{min-height:40px;padding:6px 12px;border-radius:10px;border:2px solid var(--red);background:#fff;color:var(--red);font-weight:700;font-size:13px;cursor:pointer}
+.zones-col{flex:999 1 520px;min-width:0}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px 16px}
+.zone{min-width:0;display:flex;flex-direction:column}
+.z-tab{align-self:flex-start;max-width:100%;min-height:42px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:0;border-radius:10px 10px 0 0;font-family:var(--f-head);font-weight:800;font-size:19px;line-height:1.05;text-align:left;cursor:default;background:var(--sky-2);color:var(--navy)}
+.z-tab.folder{font-size:22px}
+.z-tab.clock{background:var(--navy);color:#fff}
+.z-tab.can{background:var(--red);color:#fff;cursor:pointer}
+.z-body{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:16px 8px;padding:16px 10px 12px;min-height:150px;border-radius:0 12px 12px 12px;background:var(--sky);transition:background-color .2s}
+.z-body.clock{min-height:220px;background:#fff;border:2px solid var(--navy)}
+.zone.hot .z-body{background:var(--sky-hot)}
+.zone.hot .z-body.clock{background:#EEF3FB}
+.z-empty{width:100%;margin:auto 0;text-align:center;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.mailbox{margin-top:20px;padding:14px;background:var(--pink);border:2px dashed var(--red);border-radius:14px}
+.mailbox p{margin:8px 0 0;font-size:14px}
+.mailbox .cite{margin-top:6px;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+
+/* step 3 */
+.stkbar{position:sticky;top:72px;z-index:20;margin:0 0 26px;padding:12px 16px 14px;border-radius:14px;border:2px dashed var(--sky);background:var(--paper)}
+.stk{position:relative;min-height:44px;padding:8px 13px;border-radius:999px;border:2px solid var(--navy);color:var(--navy);font-weight:700;font-size:13.5px;line-height:1.2;touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab;transform:rotate(var(--rot));transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 3px 0 rgba(27,36,89,.25)}
+.stk.sel{outline:3px solid var(--red);outline-offset:3px}
+.stk.dragging{z-index:60;transition:none;cursor:grabbing;box-shadow:0 14px 20px -8px rgba(27,36,89,.5)}
+.trash{flex:none;display:flex;border-radius:12px;transition:background-color .2s}
+.trash.hot{background:var(--pink)}
+.trash button{width:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;background:#fff;border:2px solid var(--navy);border-radius:12px;color:var(--navy);cursor:pointer}
+.trash button:disabled{cursor:default}
+.notes3{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:34px 20px}
+
+.navrow{margin-top:28px;padding-top:20px;border-top:2px dashed var(--sky);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.btn-next{min-height:52px;padding:12px 24px;border-radius:14px;font-weight:700;font-size:16px;border:2px solid var(--red-dk);background:var(--red);color:#fff;cursor:pointer}
+.btn-next:disabled{border-color:#9AA1C4;background:#E3E6F2;color:#4A5280;cursor:not-allowed}
+.btn-back{min-height:48px;padding:10px 18px;background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:12px;font-weight:700;cursor:pointer}
+
+/* result */
+.stats{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stat{padding:16px;border-radius:14px;background:#fff;border:2px solid var(--navy)}
+.stat.drop{background:var(--pink);border:2px dashed var(--red)}
+.stat.end{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.stat b{display:block;font-family:var(--f-head);font-weight:800;font-size:44px;line-height:1;color:var(--navy)}
+.stat.drop b{color:var(--red-dk)}.stat.end b{color:var(--cream)}
+.stat span{display:block;margin-top:4px;font-size:14px}
+textarea{width:100%;padding:12px 14px;border:2px solid var(--navy);border-radius:12px;background:#fff;color:var(--ink);font-size:15px;resize:vertical}
+
+/* guidebook */
+.gb-tabs{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:flex-end}
+.gb-tab{min-height:48px;padding:10px 18px;border:0;border-radius:14px 14px 0 0;cursor:pointer;font-weight:700;font-size:15px;color:var(--navy);background:rgba(191,211,238,.42)}
+.gb-tab[aria-selected="true"]{background:var(--sky);padding-bottom:14px}
+.gb-frame{background:var(--sky);border-radius:0 18px 18px 18px;padding:clamp(10px,2vw,18px)}
+.gb-panel{background:var(--paper);border-radius:12px;padding:clamp(20px,4vw,40px)}
+.row-wrap{display:flex;flex-wrap:wrap;gap:36px}
+.row-wrap>div{min-width:0}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.crit div{padding:12px 14px;border:2px dashed var(--red);border-radius:6px;font-size:14px}
+.crit b{display:block;font-family:var(--f-head);font-weight:800;font-size:22px;color:var(--navy)}
+.acc{border:2px solid var(--navy);border-radius:12px;background:#fff;overflow:hidden}
+.acc button{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:0;cursor:pointer;text-align:left;font-weight:700;font-size:15.5px;background:#fff;color:var(--navy)}
+.acc button[aria-expanded="true"]{background:var(--navy);color:var(--cream)}
+.acc p{margin:0;padding:12px 16px 16px;font-size:15px}
+.bullets{flex:1 1 380px;min-width:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.bullets li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:#fff;border:2px solid var(--sky);border-radius:12px}
+.bullets li::before{content:"";flex:none;margin-top:8px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.myths{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.myth{min-height:240px;display:flex;flex-direction:column;gap:4px;padding:20px;border-radius:14px;transition:background-color .25s ease;background:#fff;color:var(--ink);border:2px dashed var(--red)}
+.myth.open{background:var(--navy);color:var(--cream);border:2px solid var(--navy)}
+.myth button{margin-top:auto;align-self:flex-start;min-height:44px;padding:8px 16px;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px;background:var(--red);color:#fff;border:2px solid var(--red)}
+.myth.open button{background:transparent;color:var(--cream);border-color:var(--sky)}
+.box-w{padding:16px;background:#fff;border:2px solid var(--navy);border-radius:14px;font-size:14.5px}
+.box-w b{display:block;font-family:var(--f-head);font-weight:800;font-size:24px;color:var(--navy)}
+.box-s{padding:16px;background:var(--sky);border-radius:14px;font-size:14.5px}
+.box-s b{display:block;font-weight:700;color:var(--navy);font-size:16px;margin-bottom:4px}
+.flow{margin:0;padding:0;list-style:none}
+.flow li{display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed var(--sky-2)}
+.flow li:last-child{border-bottom:0}
+.flow li>span:first-child{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:20px}
+.flow li:last-child>span:first-child{background:var(--red);color:#fff}
+.prep{display:flex;align-items:flex-start;gap:14px;width:100%;min-height:56px;padding:12px 16px;border-radius:12px;cursor:pointer;color:var(--ink);background:#fff;border:2px solid var(--sky);text-align:left}
+.prep[aria-pressed="true"]{background:#EEF3FB;border-color:var(--navy)}
+.prep .box{flex:none;margin-top:2px;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;border:2px solid var(--navy);background:#fff}
+.prep[aria-pressed="true"] .box{background:var(--red);border-color:var(--red)}
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.src a{display:block;padding:18px;background:#fff;border:2px solid var(--navy);border-radius:14px;text-decoration:none;color:var(--ink);font-size:14.5px}
+.src a b{display:block;font-family:var(--f-head);font-weight:800;font-size:28px;color:var(--navy)}
+.src a.dark{background:var(--navy);color:#DCE7F6}.src a.dark b{color:var(--cream)}
+
+/* news */
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px 18px}
+.news article{display:flex;flex-direction:column}
+.news .cat{align-self:flex-start;padding:5px 14px 3px;background:var(--sky-2);border-radius:10px 10px 0 0;font-family:var(--f-mono);font-size:12px;font-weight:700;color:#fff}
+.news .nb{flex:1;display:flex;flex-direction:column;gap:10px;padding:18px;background:#fff;border:2px solid var(--navy);border-radius:0 16px 16px 16px}
+.news h3{margin:0;font-family:var(--f-head);font-weight:700;font-size:26px;line-height:1.1;color:var(--navy)}
+.news p{margin:0;font-size:15px;flex:1}
+
+/* about */
+.values>div{padding:18px 0;border-bottom:2px dashed var(--red)}
+.values>div:last-child{border-bottom:0}
+.values b{display:block;font-family:var(--f-head);font-weight:800;font-size:clamp(48px,6vw,72px);line-height:.95;color:var(--navy)}
+.values p{margin:6px 0 0;font-size:15.5px}
+.adv{padding:14px 16px;background:var(--sky);border-radius:12px;font-size:14px}
+.adv b{display:block;color:var(--navy);font-size:16px}
+.soc{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;background:var(--navy);color:var(--cream);border-radius:12px;text-decoration:none;font-weight:600}
+.soc:hover{color:var(--cream)}
+
+footer{max-width:1312px;margin:0 auto;padding:40px max(20px,env(safe-area-inset-right,0px)) 48px max(20px,env(safe-area-inset-left,0px));color:#DCE7F6}
+
+/* ---------- phone (from the 390px board) ---------- */
+@media (max-width:720px){
+  body{font-size:15.5px}
+  nav.main{display:none}
+  .burger{display:grid}
+  .top-in{padding-block:8px}
+  .top-in img{height:40px}
+  nav.mob.open{display:flex;flex-direction:column;padding:4px 12px 16px;max-width:1312px;margin:0 auto}
+  nav.mob a{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 8px;border-bottom:1px solid rgba(36,48,122,.15);color:var(--navy);text-decoration:none;font-family:var(--f-head);font-weight:700;font-size:26px;text-transform:uppercase}
+  nav.mob a:last-child{border-bottom:0}
+  nav.mob a span{font-family:var(--f-mono);font-size:12px;text-transform:none;color:var(--muted)}
+  main{padding:10px max(8px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px));gap:10px}
+  section.card{border-radius:22px;border-top-width:8px;padding:28px 12px 16px}
+  #top{padding:28px 18px 22px}
+  .adhd-box{padding:4px 14px 0}.adhd{font-size:104px}
+  .hero h1{font-size:40px;margin-top:22px}
+  .hero .cta{flex-direction:column}
+  .hero .cta .btn{width:100%}
+  .h-sec{font-size:42px}
+  .lead{font-size:15.5px}
+  .game{border-radius:18px}
+  .game-bar{padding:8px 12px}
+  .game-body{padding:18px 12px}
+  .g-title{font-size:30px}
+  .knot span{display:none}
+  .knot button{width:36px;height:36px;font-size:17px}
+  .yarnbar{margin-bottom:24px}
+  .s1{flex-wrap:nowrap;gap:8px}
+  .wall{flex:1;padding:14px 4px 4px}
+  .wall-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4px}
+  .pin{width:10px;height:10px;margin-left:-5px}
+  .n-hole{width:10px;height:10px;margin-left:-5px;top:7px}
+  .ghost{font-size:10px}
+  .hand-wrap{flex:0 0 96px;top:76px}
+  .hand-tab{font-size:14px;padding:5px 8px 3px}
+  .hand{padding:12px 6px;min-height:240px;gap:12px;justify-content:center;border-radius:0 12px 12px 12px}
+  .hint-mono{font-size:10.5px}
+  .tray{position:static;flex-basis:100%}
+  .zones{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px}
+  .z-tab{font-size:16px;padding:6px 8px}.z-tab.folder{font-size:18px}
+  .z-body{padding:12px 6px;min-height:120px;gap:12px 6px}
+  .z-body.clock{min-height:170px}
+  .z-body.clock svg{width:60px;height:60px}
+  .stkbar{top:64px;padding:10px}
+  .stk{font-size:12.5px;padding:6px 10px;min-height:40px}
+  .trash button{width:60px}
+  .notes3{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+  .n-tags{padding:6px 8px 0}
+  .n-stamp{font-size:11px;right:20px;top:6px;bottom:auto;padding:1px 5px}
+  .preview{padding:16px 14px}
+  .gb-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .gb-tabs::-webkit-scrollbar{display:none}
+  .gb-tab{flex:none;padding:10px 14px}
+  .h-3{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a href="#top" aria-label="RE:SET – về đầu trang"><img src="assets/logo-nav.png" alt="RE:SET – Nhìn sâu để hiểu đúng về ADHD" width="150" height="46"></a>
+    <nav class="main" aria-label="Điều hướng chính">
+      <a href="#minigame">Minigame</a><a href="#refocus">RE:FOCUS</a><a href="#renews">RE:NEWS</a><a href="#about">Về RE:SET</a>
+    </nav>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mobnav" aria-label="Mở menu điều hướng">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path id="burger-ic" d="M4 7h16M4 12h16M4 17h10"></path></svg>
+    </button>
+  </div>
+  <nav class="mob" id="mobnav" aria-label="Điều hướng chính (điện thoại)">
+    <a href="#minigame">Mở khóa hệ thống<span>Minigame</span></a>
+    <a href="#refocus">RE:FOCUS<span>Cẩm nang</span></a>
+    <a href="#renews">RE:NEWS<span>Bài viết</span></a>
+    <a href="#about">Về RE:SET<span>Dự án</span></a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="top" class="card paper hero">
+  <svg class="hero-yarn" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="none" fill="none" stroke-linecap="round">
+    <path d="M-40 470 C 140 380, 260 560, 420 480 S 640 300, 760 420 S 980 600, 1240 380" stroke="#F2B8B0" stroke-width="10" opacity=".55"></path>
+    <path d="M-40 520 C 180 600, 300 380, 520 470 S 820 620, 980 470 S 1160 300, 1260 360" stroke="#A9C6EC" stroke-width="10" opacity=".55"></path>
+  </svg>
+  <div class="hero-grid">
+    <div style="flex:1 1 460px">
+      <div class="adhd-box"><div class="adhd">ADHD</div></div>
+      <p class="mono" style="margin:10px 0 0;font-size:13px;color:var(--navy)">Attention-Deficit/Hyperactivity Disorder</p>
+      <p style="margin:2px 0 0;font-family:var(--f-head);font-weight:700;font-size:26px;text-transform:uppercase;color:var(--red);letter-spacing:.02em">Rối loạn tăng động giảm chú ý</p>
+      <h1>Nhìn sâu để hiểu đúng về ADHD</h1>
+      <p style="margin:18px 0 0;max-width:54ch;font-size:17px">Biết đến ADHD không đồng nghĩa với hiểu đúng về ADHD. RE:SET giúp bạn phân biệt giữa một biểu hiện, việc đánh giá và chẩn đoán, trước khi vội gắn nhãn cho bản thân.</p>
+      <div class="cta" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
+        <a href="#minigame" class="btn btn-navy lift">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 7.5-2"></path></svg>
+          Bắt đầu mở khóa hệ thống</a>
+        <a href="#refocus" class="btn btn-light lift">Đọc cẩm nang RE:FOCUS</a>
+      </div>
+    </div>
+    <div style="flex:1 1 420px">
+      <h2 class="mono" style="margin:0;font-weight:400;font-size:22px;color:var(--red)">Mạng xã hội nói gì về ADHD ?</h2>
+      <p style="margin:2px 0 16px;font-size:14px;color:var(--muted)">Chạm vào một từ để xem khoa học nói gì.</p>
+      <div class="cloud" id="cloud">
+        <svg viewBox="57 37 880 505" role="img" aria-label="Đám mây từ khóa: những điều mạng xã hội hay nói về ADHD">
+          <text data-k="tuchandoan" x="179" y="350" font-size="122">TỰ CHẨN ĐOÁN</text>
+          <text data-k="trihoan" x="238" y="220" font-size="112">TRÌ HOÃN</text>
+          <text data-k="muthoigian" x="454" y="453" font-size="78">MÙ THỜI GIAN</text>
+          <text data-k="tangdong" x="129" y="483" font-size="76">TĂNG ĐỘNG</text>
+          <text data-k="truoc12" x="620" y="220" font-size="60">TRƯỚC 12 TUỔI</text>
+          <text data-k="kietsuc" x="0" y="0" transform="translate(891 414) rotate(-90)" font-size="56">KIỆT SỨC</text>
+          <text data-k="5tab" x="498" y="499" font-size="50">5 TAB 1 LÚC</text>
+          <text data-k="bocdong" x="0" y="0" transform="translate(154 397) rotate(-90)" font-size="46">BỐC ĐỒNG</text>
+          <text data-k="khongchuy" x="308" y="119" font-size="44">KHÔNG CHÚ Ý</text>
+          <text data-k="quatai" x="0" y="0" transform="translate(227 218) rotate(-90)" font-size="42">QUÁ TẢI</text>
+          <text data-k="nambep" x="566" y="95" font-size="36">NẰM BẸP TRÊN GIƯỜNG</text>
+          <text data-k="dopamine" x="0" y="0" transform="translate(931 361) rotate(-90)" font-size="38">DOPAMINE</text>
+          <text data-k="dadang" x="670" y="147" font-size="34">ĐA DẠNG THẦN KINH</text>
+          <text data-k="taptrung" x="725" y="487" font-size="36">TẬP TRUNG</text>
+          <text data-k="buongtha" x="0" y="0" transform="translate(96 439) rotate(-90)" font-size="34">BUÔNG THẢ</text>
+          <text data-k="kiennhan" x="0" y="0" transform="translate(104 280) rotate(-90)" font-size="32">KIÊN NHẪN</text>
+          <text data-k="luoi" x="0" y="0" transform="translate(470 525) rotate(-90)" font-size="36">LƯỜI</text>
+          <text data-k="luongcuc" x="475" y="529" font-size="30">RỐI LOẠN LƯỠNG CỰC</text>
+          <text data-k="loau" x="126" y="529" font-size="27">RỐI LOẠN LO ÂU VÀ TRẦM CẢM</text>
+          <text data-k="teliet" x="134" y="69" font-size="25">TÊ LIỆT TRƯỚC QUÁ NHIỀU LỰA CHỌN</text>
+        </svg>
+      </div>
+      <div class="winbox">
+        <div class="winbar"><span class="dot" style="background:var(--red)"></span><span class="dot" style="background:#3E9B5F"></span><span class="mono" style="margin-left:6px;font-size:13px;font-weight:700;color:var(--navy)">Thực tế: <span id="word-label"></span></span></div>
+        <p id="word-note" aria-live="polite" style="margin:0;padding:14px 16px 16px;font-size:15px;min-height:96px"></p>
+      </div>
+    </div>
+  </div>
+  <p class="mono" style="position:relative;margin:36px 0 0;max-width:92ch;font-size:12.5px;line-height:1.6;color:var(--muted)"><span style="color:var(--red)">*</span>Lưu ý: những trải nghiệm và dấu hiệu trên trang này không nhằm đánh giá hay gắn nhãn bạn có ADHD hay không. Nếu có các dấu hiệu nghi ngờ, hãy gặp bác sĩ để được chẩn đoán chính xác.</p>
+</section>
+
+<!-- MINIGAME -->
+<section id="minigame" class="card paper">
+  <div class="sec-head">
+    <div>
+      <h2 class="h-sec">Mở khóa hệ thống</h2>
+      <p class="lead">Năm thử thách dựa trên trải nghiệm của chính bạn. Mỗi thử thách mở khóa một phần thông tin về cách các chuyên gia nhìn vào bối cảnh, thời gian và mức độ ảnh hưởng.</p>
+    </div>
+    <p class="sec-note">Minigame không phải bài test, công cụ sàng lọc hay công cụ chẩn đoán ADHD.</p>
+  </div>
+  <div class="game" id="game">
+    <div class="game-bar">
+      <div style="display:flex;align-items:center;gap:8px"><span class="dot" style="width:11px;height:11px;background:#E2575C"></span><span class="dot" style="width:11px;height:11px;background:#F2C14E"></span><span class="dot" style="width:11px;height:11px;background:#5DBB7E"></span><span class="mono" style="margin-left:8px;font-size:13px">reset://mo-khoa-he-thong</span></div>
+      <span class="mono" id="progress" style="font-size:13px;color:var(--sky)"></span>
+    </div>
+    <div class="game-body" id="game-body" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- RE:FOCUS -->
+<section id="refocus" class="card paper">
+  <div class="sec-head">
+    <div>
+      <h2 class="h-sec">RE:FOCUS</h2>
+      <p class="lead">Cẩm nang kiến thức nền tảng về ADHD: ADHD là gì, có những dạng nào, đâu là hiểu lầm, và khi nào, ở đâu có thể tìm kiếm hỗ trợ.</p>
+    </div>
+    <p class="sec-note" style="max-width:36ch;color:var(--muted)">Phiên bản web của cẩm nang in RE:FOCUS, phát tại các hoạt động offline của RE:SET.</p>
+  </div>
+  <div class="gb-tabs" role="tablist" aria-label="Các phần của cẩm nang" id="gb-tabs"></div>
+  <div class="gb-frame"><div class="gb-panel" role="tabpanel" id="gb-panel"></div></div>
+</section>
+
+<!-- RE:NEWS -->
+<section id="renews" class="card paper">
+  <div class="sec-head" style="gap:16px 32px">
+    <div>
+      <h2 class="h-sec">RE:NEWS</h2>
+      <p class="lead" style="max-width:56ch">Những bài viết ngắn, trực quan trong chuỗi ADHD 101.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px" id="news-filters"></div>
+  </div>
+  <div class="news" id="news"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="card paper">
+  <div style="display:flex;flex-wrap:wrap;gap:36px 56px">
+    <div style="flex:1 1 440px;min-width:0">
+      <img src="assets/logo-full.png" alt="Logo RE:SET – Hiểu sâu để nhìn đúng về ADHD" width="280" height="109" style="display:block;width:280px;max-width:100%;height:auto;margin:0 0 18px -6px">
+      <h2 class="h-sec">Về RE:SET</h2>
+      <p class="lead" style="margin-top:14px">RE:SET ra đời từ thực tế ADHD ngày càng được nhắc đến trên mạng xã hội. Nhưng biết đến ADHD không đồng nghĩa với hiểu đúng về ADHD, đặc biệt khi những thông tin ngắn và thiếu đầy đủ có thể khiến người trẻ dễ tự đối chiếu và gắn nhãn cho bản thân.</p>
+      <div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+        <div class="box-w"><h3 style="margin:0;font-family:var(--f-head);font-weight:800;font-size:26px;color:var(--red)">Sứ mệnh</h3><p style="margin:6px 0 0;font-size:15px">Cung cấp cho người trẻ những thông tin khoa học, dễ hiểu và có trách nhiệm về ADHD, từ đó giảm định kiến và hạn chế việc tự gắn nhãn dựa trên những biểu hiện đơn lẻ.</p></div>
+        <div class="box-w"><h3 style="margin:0;font-family:var(--f-head);font-weight:800;font-size:26px;color:var(--red)">Tầm nhìn</h3><p style="margin:6px 0 0;font-size:15px">Một không gian để người trẻ hiểu đúng về ADHD, biết phân biệt giữa biểu hiện, đánh giá và chẩn đoán, và biết tìm kiếm sự hỗ trợ phù hợp khi cần.</p></div>
+      </div>
+    </div>
+    <div class="values" style="flex:1 1 380px;min-width:0">
+      <div><b>RE-THINK</b><p>Suy nghĩ lại những điều mình tưởng đã biết về ADHD.</p></div>
+      <div><b>RE-ACT</b><p>Thay đổi cách nhìn và cách phản ứng, với chính mình và với người khác.</p></div>
+      <div><b style="color:var(--red)">RE-FOCUS</b><p>Tập trung vào thông tin đáng tin cậy và hướng hỗ trợ phù hợp.</p></div>
+    </div>
+  </div>
+  <div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:24px">
+    <div style="flex:999 1 460px;min-width:0">
+      <h3 style="margin:0 0 12px;font-family:var(--f-head);font-weight:700;font-size:26px;color:var(--navy)">Cố vấn chuyên môn</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+        <div class="adv"><b>ThS. Vũ Anh Quân</b>Cố vấn chuyên môn</div>
+        <div class="adv"><b>ThS. Lại Đăng Hiếu</b>Cố vấn chuyên môn</div>
+        <div class="adv"><b>Nguyễn Ngọc Ánh</b>Chuyên viên tâm lý, Viện Tâm lý Việt-Pháp</div>
+      </div>
+    </div>
+    <div style="flex:1 1 300px;min-width:0">
+      <h3 style="margin:0 0 12px;font-family:var(--f-head);font-weight:700;font-size:26px;color:var(--navy)">Theo dõi RE:SET</h3>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a id="fb-link" href="#about" class="soc lift" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h2.5l.5-4h-3V7.5A.5.5 0 0 1 13.5 7H15z"></path></svg>
+          Facebook: RE:SET – Nhìn sâu để hiểu đúng về ADHD</a>
+        <a id="tt-link" href="https://www.tiktok.com/@reset.adhd.project" class="soc lift" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M14 3c.5 2.6 2.4 4.4 5 4.6"></path></svg>
+          TikTok: @reset.adhd.project</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px">
+    <div>
+      <div style="font-family:var(--f-head);font-weight:800;font-size:clamp(44px,6vw,72px);line-height:.95;color:var(--cream);text-transform:uppercase">RE:SET cảm ơn</div>
+      <p style="margin:10px 0 0;font-size:14px">Dự án truyền thông về ADHD của sinh viên FPT University.</p>
+    </div>
+    <p class="mono" style="margin:0;max-width:52ch;font-size:12.5px;line-height:1.6;color:var(--sky)">Nội dung trên trang nhằm cung cấp thông tin, không thay thế cho đánh giá hoặc chẩn đoán chuyên môn. Không có bài test online nào thay thế được quy trình đánh giá lâm sàng.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Cấu hình: sửa các dòng này trước khi deploy ===== */
+const CONFIG = {
+  facebookUrl: "",                 // vd: "https://www.facebook.com/ten-trang-reset"
+  tiktokUrl: "https://www.tiktok.com/@reset.adhd.project",
+  dataLibraryUrl: "",              // link "Kho dữ liệu RE:FOCUS" (Google Drive, Notion...)
+  feedbackEndpoint: ""             // vd: "https://formspree.io/f/xxxxxx" để nhận góp ý của người chơi
+};
+</script>
+<script>
+(function(){
+"use strict";
+const NAVY='#24307A', RED='#C1272D';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mq=window.matchMedia('(max-width: 720px)');
+let mobile=mq.matches;
+
+/* ---------- state ---------- */
+const KEY='reset-state-v1';
+const S=Object.assign({
+  word:'tuchandoan', step:0, maxStep:0, road:1,
+  picked:{}, folder:{}, ctx:{}, dur:{}, imp:{}, level:null,
+  sel:null, fb:'', sent:false,
+  gb:'tongquan', type:'inatt', myth:{}, brain:0, prep:{}, news:'all'
+}, (()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v){delete v.sel;return v}}catch(e){}return {}})());
+function save(){try{const c=Object.assign({},S);delete c.sel;localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
+
+/* ---------- config links ---------- */
+if(CONFIG.facebookUrl) $('#fb-link').href=CONFIG.facebookUrl; else $('#fb-link').removeAttribute('target');
+if(CONFIG.tiktokUrl) $('#tt-link').href=CONFIG.tiktokUrl;
+
+/* ---------- mobile menu ---------- */
+const burger=$('#burger'), mob=$('#mobnav');
+function setMenu(o){mob.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);$('#burger-ic').setAttribute('d',o?'M6 6l12 12M18 6L6 18':'M4 7h16M4 12h16M4 17h10')}
+burger.onclick=()=>setMenu(!mob.classList.contains('open'));
+mob.querySelectorAll('a').forEach(a=>a.onclick=()=>setMenu(false));
+
+/* ================= HERO: word cloud ================= */
+const NOTES={
+  dadang:'“Đa dạng thần kinh” là cách nhìn nhấn mạnh sự khác biệt của não bộ thay vì khiếm khuyết. Dù gọi bằng cách nào, khi khó khăn gây ảnh hưởng, việc đánh giá vẫn cần chuyên gia.',
+  muthoigian:'Người có ADHD có thể cảm nhận thời gian mơ hồ, thay đổi theo mức độ hứng thú, nên khó ước lượng và quản lý hạn chót. Riêng việc hay trễ giờ thì chưa nói lên điều gì.',
+  trihoan:'Ai cũng có lúc trì hoãn. Với ADHD, khó khăn khi bắt đầu công việc diễn ra dai dẳng, ở nhiều bối cảnh và gây ảnh hưởng rõ rệt, chứ không chỉ trước một deadline khó.',
+  teliet:'Ai cũng có lúc “đứng hình” trước quá nhiều lựa chọn. Khó khăn trong sắp xếp, ưu tiên và bắt đầu có thể gặp ở người có ADHD, nhưng cảm giác này một mình không nói lên điều gì.',
+  bocdong:'Ở người có ADHD, cơ chế “phanh” phản ứng kém hiệu quả hơn nên dễ nói hoặc làm trước khi kịp cân nhắc. Một vài lần bốc đồng thì ai cũng từng có.',
+  luoi:'ADHD không phải lười biếng hay thiếu ý chí. Đó là khác biệt phát triển thần kinh trong cách não tạo động lực và điều hòa sự chú ý, không phản ánh sự nỗ lực của một người.',
+  khongchuy:'ADHD không phải là “không chú ý” hoàn toàn, mà là khó điều hòa sự chú ý: dễ phân tâm khi chán, nhưng có thể tập trung sâu khi hứng thú.',
+  tangdong:'ADHD không chỉ là tăng động. Có người nổi bật ở nhóm giảm chú ý, gần như không bồn chồn ra bên ngoài, nên dễ bị bỏ qua.',
+  kietsuc:'Kiệt sức có thể đến từ nhiều nguyên nhân: thiếu ngủ, lo âu, trầm cảm, áp lực công việc. Vì vậy chẩn đoán phân biệt là một bước bắt buộc trong đánh giá.',
+  dopamine:'Các giải thích kiểu “thiếu dopamine” trên mạng thường bị đơn giản hóa. Điều được mô tả rõ hơn là: não khó tạo động lực cho việc có phần thưởng ở xa, nhưng phản ứng mạnh với điều mới lạ hoặc phần thưởng tức thì.',
+  '5tab':'Mở nhiều tab cùng lúc là thói quen rất phổ biến. Điều đáng quan tâm là khó khăn điều hòa chú ý có kéo dài, lan tỏa ra nhiều bối cảnh và gây cản trở hay không.',
+  nambep:'Những ngày chỉ muốn nằm im có thể đến từ mệt mỏi, thiếu ngủ, áp lực hay tâm trạng đi xuống. Nếu kéo dài, đó là tín hiệu nên trò chuyện với chuyên gia, chứ không phải bằng chứng của ADHD.',
+  taptrung:'Người có ADHD vẫn có thể tập trung, thậm chí “siêu tập trung” (hyperfocus) khi gặp điều mình thích. Khó khăn nằm ở việc điều hướng sự chú ý theo ý muốn.',
+  kiennhan:'Khó chờ đến lượt, sốt ruột khi phải đợi có thể là biểu hiện của nhóm tăng động – bốc đồng, nhưng chỉ có ý nghĩa khi dai dẳng, ở nhiều bối cảnh và gây ảnh hưởng rõ rệt.',
+  tuchandoan:'Không bài test online nào thay thế được quy trình chẩn đoán lâm sàng. Kể cả một bài test đã được kiểm chứng cũng chỉ cho thấy nghi ngờ; kết luận cần đến chuyên gia.',
+  quatai:'Cảm giác quá tải khi việc dồn dập rất phổ biến. Khi đánh giá, chuyên gia sẽ xem nó kéo dài bao lâu, xuất hiện ở đâu và ảnh hưởng đến bạn thế nào.',
+  buongtha:'ADHD không phải là buông thả hay thiếu kỷ luật. Đó là khác biệt phát triển thần kinh, không phản ánh tư cách hay sự nỗ lực của một người.',
+  luongcuc:'Rối loạn lưỡng cực là một tình trạng khác, đôi khi bị nhắc lẫn với ADHD trên mạng. Phân biệt các tình trạng này là việc của chuyên gia qua đánh giá lâm sàng.',
+  loau:'Lo âu và trầm cảm có thể gây khó tập trung, mệt mỏi giống ADHD, và cũng có thể đi kèm ADHD. Vì vậy chẩn đoán phân biệt là một bước bắt buộc trong đánh giá.',
+  truoc12:'Theo ICD-11, các biểu hiện ADHD bắt đầu từ trước 12 tuổi, kể cả khi đến tuổi trưởng thành mới được nhận ra.'
+};
+const HOT=[
+  ['tuchandoan','Tự chẩn đoán',[13.41,35.64,73.75,32.87]],['trihoan','Trì hoãn',[20.11,15.45,43.07,21.78]],
+  ['muthoigian','Mù thời gian',[44.66,67.72,43.18,15.64]],['tangdong','Tăng động',[7.73,74.06,35.8,18.61]],
+  ['truoc12','Trước 12 tuổi',[63.52,22.97,35.8,14.06]],['kietsuc','Kiệt sức',[88.75,38.22,7.95,37.23]],
+  ['5tab','5 tab 1 lúc',[49.66,81.78,23.98,10.5]],['bocdong','Bốc đồng',[5.23,38.02,6.25,34.06]],
+  ['khongchuy','Không chú ý',[28.07,7.72,24.55,9.31]],['quatai','Quá tải',[14.32,12.28,5.91,24.36]],
+  ['nambep','Nằm bẹp trên giường',[57.39,2.97,33.75,11.09]],['dopamine','Dopamine',[95.8,36.44,3.98,28.51]],
+  ['dadang','Đa dạng thần kinh',[69.2,14.06,28.52,10.1]],['taptrung','Tập trung',[75.45,81.78,17.05,9.9]],
+  ['buongtha','Buông thả',[0.23,51.68,4.66,28.71]],['kiennhan','Kiên nhẫn',[1.02,22.77,4.77,26.14]],
+  ['luoi','Lười',[42.73,84.36,4.66,13.07]],['luongcuc','Rối loạn lưỡng cực',[47.05,90.69,26.14,8.91]],
+  ['loau','Rối loạn lo âu và trầm cảm',[7.39,91.29,33.07,8.12]],['teliet','Tê liệt trước quá nhiều lựa chọn',[8.3,0.4,37.5,7.92]]
+];
+const cloud=$('#cloud');
+HOT.forEach(([id,label,b])=>{const btn=document.createElement('button');btn.type='button';btn.className='hot-w';btn.dataset.w=id;btn.setAttribute('aria-label',label);
+  btn.style.cssText=`left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%`;btn.onclick=()=>{S.word=id;save();renderWord()};cloud.appendChild(btn)});
+function renderWord(){
+  const h=HOT.find(x=>x[0]===S.word)||HOT[0];
+  cloud.querySelectorAll('text').forEach(t=>t.setAttribute('fill',t.dataset.k===h[0]?RED:NAVY));
+  cloud.querySelectorAll('.hot-w').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===h[0]));
+  $('#word-label').textContent=h[1]; $('#word-note').textContent=NOTES[h[0]];
+}
+
+/* ================= MINIGAME ================= */
+const SYMS=[{id:'xaonhang',label:'Dễ xao nhãng'},{id:'hayquen',label:'Hay quên'},{id:'batdau',label:'Khó bắt đầu công việc'},{id:'duytri',label:'Khó duy trì công việc'},{id:'chuyenviec',label:'Dễ chuyển việc'},{id:'bonchon',label:'Bồn chồn'},{id:'choluot',label:'Khó chờ đến lượt'},{id:'thoigian',label:'Khó quản lý thời gian'}];
+const FOLDERS=['FOCUS','TASK','TIME','EMOTION'];
+const STK=[{id:'gd',label:'Gia đình',bg:'#F6C6BF'},{id:'xh',label:'Xã hội',bg:'#B9D2F0'},{id:'ht',label:'Học tập / Công việc',bg:'#F5DC85'},{id:'cuthe',label:'Tình huống cụ thể',bg:'#CFE6D4'}];
+const ENV=['gd','xh','ht','cuthe'];
+const DUR=[{id:'moi',label:'Mới xuất hiện'},{id:'thinhthoang',label:'Thỉnh thoảng'},{id:'khongnho',label:'Không nhớ rõ'},{id:'tren6',label:'Trên 6 tháng'}];
+const IMPACT=['Học tập','Công việc','Mối quan hệ','Sinh hoạt hằng ngày','Quản lý thời gian','Khác'];
+const LEVELS=[{id:'it',label:'Không đáng kể'},{id:'vua',label:'Có, nhưng mình vẫn xoay xở được'},{id:'ro',label:'Rõ rệt, cản trở nhiều việc'}];
+const ROT=[-2.5,1.8,-1.2,2.4,-2,1.4,2.2,-1.6];
+const EAR=['#BFD3EE','#F6C6BF','#F5DC85','#BFD3EE','#F5DC85','#F6C6BF','#BFD3EE','#F6C6BF'];
+const YARN=['#E89B92','#7FA2D6'];
+const idx={};SYMS.forEach((x,i)=>idx[x.id]=i);
+/* [width (0 = fill), height, corner cut, label size, inner padding] — desktop / phone boards */
+const DIM_D={wall:[156,208,26,25,14],big:[0,236,24,22,13],mini:[96,128,18,16,9],row:[78,104,14,14,7]};
+const DIM_M={wall:[88,118,16,15,7],big:[0,150,18,18,10],mini:[70,94,13,12.5,6],row:[62,84,12,12,5]};
+const WALL_D={slot:276,top:40,strand:49,strandE:30,ghost:[47,156,208],cast:[54,144,196]};
+const WALL_M={slot:162,top:30,strand:37,strandE:22,ghost:[35,88,118],cast:[40,80,108]};
+const PROGRESS=['Sẵn sàng','Thử thách 1/5','Thử thách 2/5','Thử thách 3/5','Thử thách 4/5','Thử thách 5/5','Đã mở khóa'];
+const ROAD=[
+  {t:'Tab nào đang mở?',d:'Gỡ thẻ khỏi tường',doL:'Gỡ khỏi tường những tấm thẻ có trải nghiệm bạn từng gặp, rồi bỏ vào folder của bạn.',learn:'Ai cũng có lúc xao nhãng, hay quên hay trì hoãn. Nhận ra một biểu hiện mới chỉ là điểm bắt đầu.'},
+  {t:'Thuộc về đâu?',d:'Xếp vào 4 thư mục',doL:'Xếp từng thẻ vào FOCUS, TASK, TIME hoặc EMOTION theo cảm nhận của bạn.',learn:'Những khó khăn hay gặp xoay quanh sự chú ý, công việc, thời gian và cảm xúc.'},
+  {t:'Xuất hiện ở đâu?',d:'Dán sticker bối cảnh',doL:'Dán sticker lên thẻ: gia đình, xã hội, học tập / công việc, tình huống cụ thể.',learn:'Theo ICD-11, biểu hiện ADHD cần xuất hiện ở nhiều bối cảnh, không chỉ một nơi.'},
+  {t:'Mở bao lâu?',d:'Đặt lên đồng hồ',doL:'Đặt từng thẻ lên chiếc đồng hồ đúng với thời gian bạn gặp nó.',learn:'Biểu hiện cần dai dẳng, kéo dài từ 6 tháng trở lên, chứ không chỉ một mùa thi.'},
+  {t:'Ảnh hưởng đến đâu?',d:'Chọn nơi bị ảnh hưởng',doL:'Kéo thẻ vào phần cuộc sống bị ảnh hưởng nhiều nhất và chọn mức độ.',learn:'Biểu hiện chỉ có ý nghĩa khi gây ảnh hưởng rõ rệt đến học tập, công việc hay các mối quan hệ.'},
+  {t:'Mở khóa!',d:'Nhận thông điệp',doL:'Xem lại hành trình của những tấm thẻ và nhận hướng đi tiếp phù hợp.',learn:'Đừng vội tự gắn nhãn. Hãy nhìn vào bối cảnh, thời gian và mức độ ảnh hưởng để hiểu đúng hơn.'}
+];
+const ICONS=[
+  '<rect x="6" y="8" width="12" height="14" rx="1"></rect><path d="M12 2v6"></path><circle cx="12" cy="2.5" r="1.2"></circle><path d="M9 13h6M9 17h4"></path>',
+  '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>',
+  '<path d="M20 12a8 8 0 1 1-8-8"></path><path d="M12 4v5a3 3 0 0 0 3 3h5"></path><path d="M12 4l8 8"></path>',
+  '<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>',
+  '<circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.3"></circle>',
+  '<rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 7.5-2"></path><path d="M12 15v2"></path>'
+];
+const TRASH_IC='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#24307A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"></path></svg>';
+const LOCK_IC='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 7.5-2"></path></svg>';
+
+/* derived */
+function D(){
+  const picked=SYMS.filter(x=>S.picked[x.id]);
+  const envCount=id=>{const c=S.ctx[id]||{};return ENV.filter(k=>c[k]).length};
+  const ctxAny=id=>{const c=S.ctx[id]||{};return Object.keys(c).some(k=>c[k])};
+  const afterCtx=picked.filter(x=>envCount(x.id)>=2);
+  const ctxDropped=picked.filter(x=>ctxAny(x.id)&&envCount(x.id)<2);
+  const afterDur=afterCtx.filter(x=>S.dur[x.id]==='tren6');
+  const durDropped=afterCtx.filter(x=>S.dur[x.id]&&S.dur[x.id]!=='tren6');
+  return {picked,envCount,ctxAny,afterCtx,ctxDropped,afterDur,durDropped};
+}
+const names=a=>a.map(x=>x.label).join(', ');
+
+function note(sym,size,o={}){
+  const i=idx[sym.id], Dm=(mobile?DIM_M:DIM_D)[size];
+  const sel=!!(S.sel&&S.sel.kind==='note'&&S.sel.id===sym.id);
+  const st=`--w:${Dm[0]?Dm[0]+'px':'100%'};--h:${Dm[1]}px;--c:${Dm[2]}px;--fs:${Dm[3]}px;--p:${Dm[4]}px;--ear:${EAR[i]};--rot:${size==='wall'?0:ROT[i]/2}deg;`+
+    (size==='row'?'--nfs:9px;':'')+(mobile?'--dot:6px;--nfs:9px;--bigtop:28px;':'');
+  const n=(i+1<10?'0':'')+(i+1);
+  return `<button type="button" class="note pop n-${size}${sel?' sel':''}${o.ring?' '+o.ring:''}" data-drag="note" data-id="${sym.id}"${o.zone?` data-zone="${o.zone}"`:''} aria-pressed="${sel}" style="${st}">`+
+    `<span class="n-edge" aria-hidden="true"></span><span class="n-face" aria-hidden="true"></span><span class="n-ear" aria-hidden="true"></span>`+
+    (size==='wall'?'<span class="n-hole" aria-hidden="true"></span>':'')+
+    `<span class="n-top" aria-hidden="true"><i></i><i></i><span class="n-num">${n}</span></span><span class="n-label">${esc(sym.label)}</span>`+
+    (o.tags?`<span class="n-tags">${o.tags}</span>`:'')+(o.stamp?`<span class="n-stamp${o.stampDrop?' drop':''}">${o.stamp}</span>`:'')+`</button>`;
+}
+
+function renderGame(){
+  const d=D(), s=S, body=$('#game-body'), game=$('#game');
+  $('#progress').textContent=PROGRESS[s.step];
+  game.dataset.carry=s.sel?s.sel.kind:'';
+  let h='';
+  const endedAt=d.afterCtx.length===0?'ctx':d.afterDur.length===0?'dur':'full';
+
+  /* yarn progress */
+  if(s.step>=1){
+    const KNOT=[6,28,50,72,94], KL=['Tab','Thư mục','Bối cảnh','Thời gian','Ảnh hưởng'];
+    const reachedIdx=s.step===6?s.maxStep:s.step;
+    const clip=(s.step===6&&endedAt==='full')?0:100-KNOT[Math.max(1,Math.min(reachedIdx,5))-1];
+    const path='M60 40 C 170 -5, 170 85, 280 40 S 390 -5, 500 40 S 610 85, 720 40 S 830 -5, 940 40';
+    h+=`<div class="yarnbar"><svg aria-hidden="true" viewBox="0 0 1000 80" fill="none" stroke-linecap="round"><path d="${path}" stroke="#BFD3EE" stroke-width="7"></path></svg>`+
+      `<svg class="yarn-top" aria-hidden="true" viewBox="0 0 1000 80" fill="none" stroke-linecap="round" style="clip-path:inset(0 ${clip}% 0 0)"><path d="${path}" stroke="#C1272D" stroke-width="7"></path></svg>`+
+      KNOT.map((left,i)=>{const n=i+1,reached=n<=s.maxStep,cur=n===s.step;
+        return `<div class="knot" style="left:${left}%"><button type="button" data-act="goto" data-v="${n}" class="${reached?'reached':''}${cur?' current':''}" ${(!reached||cur)?'disabled':''} aria-label="Thử thách ${n}: ${KL[i]}">${n}</button><span>${KL[i]}</span></div>`}).join('')+`</div>`;
+  }
+
+  if(s.step===0) h+=intro();
+  else if(s.step===1) h+=step1(d);
+  else if(s.step===3) h+=step3(d);
+  else if(s.step===2||s.step===4||s.step===5) h+=zoneStep(d);
+  else h+=result(d,endedAt);
+
+  if(s.step>=1&&s.step<=5){
+    const nx=nextInfo(d);
+    h+=`<div class="navrow"><button type="button" class="btn-back" data-act="back">Quay lại</button><div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:flex-end"><span style="font-size:14px;color:var(--muted)">${nx.hint}</span><button type="button" class="btn-next lift" data-act="next" ${nx.ok?'':'disabled'}>${nx.label}</button></div></div>`;
+  }
+  body.innerHTML=h;
+  const fb=$('#feedback'); if(fb){fb.value=s.fb;fb.oninput=e=>{S.fb=e.target.value;S.sent=false;save();const b=$('#send');if(b)b.disabled=!S.fb.trim();const m=$('#sent-msg');if(m)m.hidden=true}}
+  save();
+}
+
+function intro(){
+  const rSel=S.road||1, rs=ROAD[rSel-1];
+  let nodes='';
+  ROAD.forEach((n,i)=>{
+    const num=i+1,last=num===6,first=num===1,on=num===rSel;
+    let size,bx,by,lx,ly,lab;
+    if(mobile){const left=i%2===0;size=last?66:60;const cy=62+i*124,cx=left?'13.9%':'86.1%';bx=`calc(${cx} - ${size/2}px)`;by=cy-size/2;lx=`calc(${cx} + ${size/2-16}px)`;ly=cy-size/2-6;
+      lab=`position:absolute;top:${cy-30}px;`+(left?'left:calc(13.9% + 42px);right:4px;text-align:left':'right:calc(13.9% + 42px);left:4px;text-align:right');}
+    else{const top=i%2===0;size=last?84:76;const cy=top?140:230;bx=`calc(50% - ${size/2}px)`;by=cy-size/2;lx=`calc(50% + ${size/2-16}px)`;ly=cy-size/2-6;
+      lab='position:absolute;left:6px;right:6px;text-align:center;'+(top?`top:0;height:${cy-size/2-12}px;display:flex;flex-direction:column;justify-content:flex-end`:`top:${cy+size/2+12}px`);}
+    const tag=last?'ĐÍCH':first?'MÀN 1 · BẮT ĐẦU':'MÀN '+num;
+    const ic=`<svg width="${mobile?28:34}" height="${mobile?28:34}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[i]}</svg>`;
+    const inner=`<div style="${lab}"><span class="road-tag${first||last?' hl':''}">${tag}</span><span class="road-t" style="${mobile?'font-size:18px':''}">${n.t}</span><span class="road-d">${n.d}</span></div>`+
+      `<button type="button" class="road-badge${first?' first pulse':''}${last?' last':''}" data-act="road" data-v="${num}" aria-pressed="${on}" aria-label="${last?'Đích: ':'Màn '+num+': '}${n.t}" style="left:${bx};top:${by}px;width:${size}px;height:${size}px">${ic}</button>`+
+      ((first||last)?'':`<span class="road-lock" aria-hidden="true" style="left:${lx};top:${ly}px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FCF9E3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>`);
+    nodes+=mobile?inner:`<div class="road-cell">${inner}</div>`;
+  });
+  const road=mobile
+    ?`<div class="road" style="height:744px;margin-top:14px"><svg viewBox="0 0 316 744" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M44 62 C 44 130, 272 118, 272 186 S 44 242, 44 310 S 272 366, 272 434 S 44 490, 44 558 S 272 614, 272 682" stroke="#BFD3EE" stroke-width="18" vector-effect="non-scaling-stroke"></path><path d="M44 62 C 44 130, 272 118, 272 186 S 44 242, 44 310 S 272 366, 272 434 S 44 490, 44 558 S 272 614, 272 682" stroke="#C1272D" stroke-width="3" stroke-dasharray="1 11" vector-effect="non-scaling-stroke"></path></svg>${nodes}</div>`
+    :`<div class="road"><svg viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M100 140 C 200 140, 200 230, 300 230 S 400 140, 500 140 S 600 230, 700 230 S 800 140, 900 140 S 1000 230, 1100 230" stroke="#BFD3EE" stroke-width="22" vector-effect="non-scaling-stroke"></path><path d="M100 140 C 200 140, 200 230, 300 230 S 400 140, 500 140 S 600 230, 700 230 S 800 140, 900 140 S 1000 230, 1100 230" stroke="#C1272D" stroke-width="3" stroke-dasharray="1 12" vector-effect="non-scaling-stroke"></path></svg><div class="road-grid">${nodes}</div></div>`;
+  return `<div class="unlock"><div style="min-width:0;max-width:64ch"><p style="margin:0;font-family:var(--f-head);font-weight:800;font-size:clamp(30px,3.4vw,40px);line-height:1.02;text-transform:uppercase;color:var(--navy)">5 màn chơi. 1 hệ thống chờ bạn mở khóa.</p>`+
+    `<p style="margin:10px 0 0">Đi hết con đường để thấy chuyên gia nhìn vào một biểu hiện thế nào: nó xuất hiện ở đâu, kéo dài bao lâu, ảnh hưởng ra sao. Không có đúng sai, không chấm điểm. Bấm vào từng màn để xem trước.</p></div>`+
+    road+
+    `<div style="margin-top:8px"><div class="ftab">${rSel===6?'Đích':'Xem trước màn '+rSel}</div><div class="preview"><div style="flex:999 1 300px;min-width:0">`+
+    `<p style="margin:0;font-family:var(--f-head);font-weight:800;font-size:${mobile?24:30}px;line-height:1.05;text-transform:uppercase;color:var(--navy)">${rs.t}</p>`+
+    `<div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 24px"><div><p class="lbl-red">Bạn sẽ làm gì</p><p style="margin:4px 0 0;font-size:15px">${rs.doL}</p></div><div><p class="lbl-red">Bạn sẽ hiểu thêm</p><p style="margin:4px 0 0;font-size:15px">${rs.learn}</p></div></div></div>`+
+    `<button type="button" class="btn btn-red lift" data-act="start" style="flex:1 1 200px;min-height:56px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l12 8-12 8z"></path></svg>Bắt đầu màn 1</button></div></div></div>`;
+}
+
+function step1(d){
+  const W=mobile?WALL_M:WALL_D;
+  const slots=SYMS.map((x,i)=>{
+    const empty=!!S.picked[x.id];
+    const sway=`animation-duration:${(4.4+(i%4)*0.7).toFixed(1)}s;animation-delay:-${(i*0.9).toFixed(1)}s`;
+    const strand=`<span class="strand" aria-hidden="true" style="height:${empty?W.strandE:W.strand}px;background:${YARN[i%2]}"></span>`;
+    let inner;
+    if(empty) inner=`<div class="sway sway-w" style="${sway}">${strand}</div><div class="ghost" style="top:${W.ghost[0]}px;margin-left:-${W.ghost[1]/2}px;width:${W.ghost[1]}px;height:${W.ghost[2]}px">đã gỡ</div>`;
+    else inner=`<div class="sway sway-w" style="${sway}">${strand}<span class="cast" aria-hidden="true" style="top:${W.cast[0]}px;margin-left:-${W.cast[1]/2}px;width:${W.cast[1]}px;height:${W.cast[2]}px"></span><div class="tilt" style="position:absolute;top:${W.top}px;left:0;right:0">${note(x,'wall')}</div></div>`;
+    return `<div class="hangslot" style="--slot:${W.slot}px"><span class="pin" aria-hidden="true"></span>${inner}</div>`;
+  }).join('');
+  const hand=d.picked.map(x=>note(x,'mini')).join('');
+  return `<div class="unlock"><h3 class="g-title">Tab nào đang mở?</h3><p class="g-intro">Gỡ những tấm thẻ bạn từng trải qua khỏi tường và kéo vào folder của bạn. Bấm vào thẻ cũng được. Không giới hạn số lượng.</p>`+
+    `<div class="s1"><div class="wall paper" data-zone="wall"><div class="wall-grid">${slots}</div></div>`+
+    `<div class="hand-wrap" data-zone="hand"><div class="hand-tab">${mobile?'Folder':'Folder của bạn <span class="mono" style="font-size:12px;font-weight:700">'+d.picked.length+' thẻ</span>'}</div>`+
+    `<div class="hand ring-note">${mobile?`<p class="mono" style="margin:0;width:100%;text-align:center;font-size:11px;font-weight:700;color:var(--red)">${d.picked.length} thẻ</p>`:''}${hand||`<p class="hint-mono">${mobile?'Kéo thẻ sang đây':'Kéo thẻ từ tường thả vào đây'}</p>`}</div></div></div></div>`;
+}
+
+function zoneStep(d){
+  const zs=S.step;
+  const assign=zs===2?S.folder:zs===4?S.dur:S.imp;
+  const pool=zs===2?d.picked:zs===4?d.afterCtx:d.afterDur;
+  const prefix=zs===2?'folder':zs===4?'clock':'impact';
+  const ZDEF=zs===2?FOLDERS.map(f=>({v:f,label:f})):zs===4?DUR.map(x=>({v:x.id,label:x.label,sub:x.id==='tren6'?'đi tiếp':'vào hòm thư'})):IMPACT.map(x=>({v:x,label:x}));
+  const canPlace=!!(S.sel&&S.sel.kind==='note');
+  const T={2:['Tab này thuộc về đâu?','Kéo từng thẻ từ folder của bạn vào thư mục phù hợp nhất theo cảm nhận. Không có đáp án đúng hay sai.','Kéo thả thẻ vào thư mục, hoặc bấm thẻ rồi bấm tên thư mục.','Folder của bạn','Đã xếp hết thẻ vào thư mục.'],
+    4:['Tab này đã mở bao lâu?','Đặt từng thẻ vào chiếc đồng hồ đúng với khoảng thời gian bạn có “dấu hiệu” đó. Chỉ thẻ trên 6 tháng đi tiếp.','Kéo thả thẻ vào đồng hồ, hoặc bấm thẻ rồi bấm tên đồng hồ.','Folder của bạn','Đã đặt hết thẻ vào đồng hồ.'],
+    5:['Ảnh hưởng đến đâu?','Những “tín hiệu” còn lại ảnh hưởng nhiều nhất đến phần nào trong cuộc sống của bạn? Đặt mỗi thẻ vào một thư mục.','Kéo thả thẻ vào thư mục, hoặc bấm thẻ rồi bấm tên thư mục.','Trải nghiệm của bạn','Đã đặt hết thẻ.']}[zs];
+  const tray=pool.filter(x=>!assign[x.id]);
+  const trayCan=canPlace&&assign[S.sel.id];
+  const zones=ZDEF.map(z=>{
+    const zone=prefix+':'+z.v, inZ=pool.filter(x=>assign[x.id]===z.v), clock=prefix==='clock';
+    return `<div class="zone" data-zone="${esc(zone)}"><button type="button" class="z-tab ${prefix}${canPlace?' can':''}${clock?' clock':''}" data-act="place" data-v="${esc(zone)}" ${canPlace?'':'disabled'} aria-label="Đặt thẻ đang cầm vào ${esc(z.label)}"><span>${esc(z.label)}</span><span class="mono" style="font-size:12px">${inZ.length||''}</span></button>`+
+      `<div class="z-body ring-note${clock?' clock':''}">`+
+      (clock?`<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="#24307A" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3.5"></circle><path d="M32 7v4M32 53v4M7 32h4M53 32h4M14.3 14.3l2.8 2.8M46.9 46.9l2.8 2.8M14.3 49.7l2.8-2.8M46.9 17.1l2.8-2.8" stroke-width="2.5"></path><path d="M32 32V15M32 32l11 7" stroke-width="3.5"></path></svg><span class="mono" style="font-size:11px;font-weight:700;color:${z.v==='tren6'?RED:'#3A447F'}">${z.sub}</span></div>`:'')+
+      inZ.map(x=>note(x,'row')).join('')+(inZ.length?'':'<span class="z-empty">Thả thẻ vào đây</span>')+`</div></div>`;
+  }).join('');
+  let h=`<div class="unlock"><h3 class="g-title">${T[0]}</h3><p class="g-intro">${T[1]}</p><div class="zs">`+
+    `<div class="tray" data-zone="tray"><div class="tray-head"><span style="font-family:var(--f-head);font-weight:800;font-size:20px;text-transform:uppercase;color:var(--red)">${T[3]}</span>`+
+    (trayCan?`<button type="button" class="small-btn" data-act="place" data-v="tray">Trả thẻ về đây</button>`:'')+`</div>`+
+    `<div class="tray-notes">${tray.map(x=>note(x,'mini')).join('')||`<p class="hint-mono" style="color:var(--muted)">${T[4]}</p>`}</div></div>`+
+    `<div class="zones-col"><p class="mono" style="margin:0 0 12px;font-size:12px;color:var(--muted)">${T[2]}</p><div class="zones">${zones}</div></div></div>`;
+  if(zs===4&&d.durDropped.length) h+=mailbox(d.durDropped,'Theo ICD-11, biểu hiện ADHD cần dai dẳng ít nhất 6 tháng và vượt đáng kể so với mức kỳ vọng ở độ tuổi. Thay đổi ngắn hạn thường gắn với hoàn cảnh: mùa thi, áp lực, thiếu ngủ.','WHO (2024), ICD-11 CDDR, tr. 146.');
+  if(zs===5) h+=`<fieldset style="margin:22px 0 0;padding:0;border:0"><legend style="padding:0;margin-bottom:8px;font-family:var(--f-head);font-weight:700;font-size:24px;color:var(--navy)">Nhìn chung, ảnh hưởng nhiều đến mức nào?</legend><div style="display:flex;flex-wrap:wrap;gap:10px">`+
+    LEVELS.map(l=>{const on=S.level===l.id;return `<button type="button" class="chip" data-act="level" data-v="${l.id}" aria-pressed="${on}" style="min-height:52px;text-align:left;${on&&l.id==='ro'?'background:var(--red);border-color:var(--red);color:#fff':''}">${l.label}</button>`}).join('')+`</div></fieldset>`;
+  return h+`</div>`;
+}
+function mailbox(list,txt,cite){
+  return `<div class="mailbox unlock"><div style="display:flex;align-items:center;gap:10px">${TRASH_IC}<p style="margin:0;font-weight:700;color:var(--navy);font-size:16px">Hòm thư: ${esc(names(list))}</p></div><p>${txt}</p><p class="cite">${cite}</p></div>`;
+}
+
+function step3(d){
+  const selNote=S.sel&&S.sel.kind==='note'?SYMS.find(x=>x.id===S.sel.id):null;
+  const selStk=S.sel&&S.sel.kind==='sticker'?STK.find(k=>k.id===S.sel.id):null;
+  const stickers=STK.map((k,i)=>{const sel=!!selStk&&selStk.id===k.id;return `<button type="button" class="stk${sel?' sel':''}" data-drag="sticker" data-id="${k.id}" aria-pressed="${sel}" style="background:${k.bg};--rot:${[-2,1.5,-1,2][i]}deg">${k.label}</button>`}).join('');
+  const notes=d.picked.map(x=>{
+    const c=S.ctx[x.id]||{};
+    const st=!d.ctxAny(x.id)?'pending':d.envCount(x.id)>=2?'pass':'drop';
+    let tags=STK.filter(k=>c[k.id]).map((k,j)=>`<span class="n-tag pop" style="background:${k.bg};transform:rotate(${j%2?3:-3}deg)">${k.label}</span>`).join('');
+    if(c.khongnho) tags+=`<span class="n-tag" style="background:#fff;border-style:dashed;border-color:#3A447F;transform:rotate(-3deg)">Không nhớ rõ</span>`;
+    return note(x,'big',{zone:'note:'+x.id,ring:'ring-sticker',tags,stamp:st==='pass'?'ĐI TIẾP':st==='drop'?'HÒM THƯ':'',stampDrop:st==='drop'});
+  }).join('');
+  let h=`<div class="unlock"><h3 class="g-title">Tab này xuất hiện ở đâu?</h3><p class="g-intro" style="margin-bottom:16px;max-width:72ch">Dán sticker bối cảnh lên từng thẻ: kéo sticker thả lên thẻ, hoặc bấm sticker rồi bấm thẻ. Thẻ có từ 2 sticker môi trường đi tiếp. Không nhớ rõ thì kéo thẻ vào hòm thư.</p>`+
+    `<div class="stkbar"><div style="display:flex;gap:10px;align-items:stretch"><div style="flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:8px 6px;align-content:flex-start">${stickers}</div>`+
+    `<div class="trash ring-note" data-zone="trash"><button type="button" data-act="place" data-v="trash" ${selNote?'':'disabled'} aria-label="Bỏ thẻ đang chọn vào hòm thư">${TRASH_IC}<span style="font-size:11.5px;font-weight:700;line-height:1.2;text-align:center">Hòm thư</span></button></div></div>`+
+    (selNote?`<div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>Đang cầm: <strong>${esc(selNote.label)}</strong></span><button type="button" class="small-btn" data-act="peel" style="border-color:var(--navy);color:var(--navy)">Bóc hết sticker</button></div>`:'')+
+    (selStk?`<p style="margin:10px 0 0;font-size:13px;color:var(--red-dk);font-weight:600">Bấm vào thẻ để dán sticker “${selStk.label}”</p>`:'')+
+    `</div><div class="notes3">${notes}</div>`;
+  if(d.ctxDropped.length) h+=mailbox(d.ctxDropped,'Một biểu hiện chỉ xuất hiện ở một bối cảnh chưa đủ để xem là dấu hiệu ADHD. Theo ICD-11 của WHO, biểu hiện ADHD cần lan tỏa qua nhiều tình huống.','WHO (2024), ICD-11 CDDR, mục 6A05.');
+  return h+`</div>`;
+}
+
+function result(d,endedAt){
+  let t,b;
+  if(endedAt==='ctx'){t='Mọi thẻ đã vào hòm thư ở bước bối cảnh';b='Những trải nghiệm bạn chọn chủ yếu xuất hiện ở một bối cảnh hoặc một tình huống cụ thể. Ai cũng có lúc xao nhãng hay quên; riêng điều đó chưa đủ để xem là dấu hiệu ADHD. Nếu vẫn băn khoăn, chuyên gia là người phù hợp để trò chuyện.'}
+  else if(endedAt==='dur'){t='Mọi thẻ đã vào hòm thư ở bước thời gian';b='Một số trải nghiệm xuất hiện ở nhiều nơi nhưng chưa kéo dài trên 6 tháng. Thay đổi ngắn hạn thường gắn với hoàn cảnh như mùa thi, áp lực hay thiếu ngủ. Hãy tiếp tục quan sát, và tìm đến chuyên gia nếu khó khăn kéo dài.'}
+  else if(S.level==='ro'){t='Những tín hiệu này đáng được lắng nghe kỹ hơn';b='Một số trải nghiệm kéo dài trên 6 tháng, xuất hiện ở nhiều bối cảnh và ảnh hưởng rõ rệt đến bạn. Điều này không có nghĩa là bạn có ADHD: thiếu ngủ, lo âu, trầm cảm cũng có biểu hiện tương tự, và chỉ chuyên gia mới đánh giá, chẩn đoán được. Trò chuyện với một chuyên gia là bước tiếp theo hợp lý.'}
+  else{t='Bạn đã nhìn sâu hơn vào những tab của mình';b='Một số trải nghiệm đi đến cuối hành trình, nhưng mức ảnh hưởng bạn cảm nhận chưa rõ rệt. Theo ICD-11, mức ảnh hưởng đến học tập, công việc và các mối quan hệ là một phần quan trọng khi xem xét. Nếu vẫn thắc mắc, đừng ngại tìm đến chuyên gia.'}
+  const finalCount=endedAt==='full'?d.afterDur.length:0, finalNames=endedAt==='full'&&d.afterDur.length?names(d.afterDur):'không có';
+  return `<div class="unlock"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--red)">${LOCK_IC}<h3 class="g-title" style="font-size:clamp(30px,4vw,40px)">${t}</h3></div>`+
+    `<p style="margin:12px 0 0;max-width:70ch;font-size:17px">${b}</p>`+
+    `<div class="stats"><div class="stat"><b>${d.picked.length}</b><span>thẻ bạn đã mở ở thử thách 1</span></div><div class="stat drop"><b>${d.ctxDropped.length}</b><span>thẻ vào hòm thư vì chỉ xuất hiện ở dưới 2 môi trường</span></div><div class="stat drop"><b>${d.durDropped.length}</b><span>thẻ vào hòm thư vì chưa kéo dài trên 6 tháng</span></div><div class="stat end"><b>${finalCount}</b><span>thẻ đi đến cuối hành trình: ${esc(finalNames)}</span></div></div>`+
+    `<blockquote style="margin:28px 0 0;padding:22px 24px;border:3px dashed var(--red);border-radius:8px;background:var(--cream)"><p style="margin:0;font-family:var(--f-head);font-weight:700;font-size:clamp(24px,3vw,32px);line-height:1.15;color:var(--navy)">“Đừng vội tự gắn nhãn. Hãy nhìn vào bối cảnh, thời gian và mức độ ảnh hưởng để hiểu đúng hơn.”</p></blockquote>`+
+    `<div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:24px"><div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px;align-items:flex-start"><p style="margin:0;font-weight:700;color:var(--navy)">Đi tiếp từ đây</p>`+
+    `<a href="#refocus" data-act="gb" data-v="hotro" class="btn btn-navy lift" style="min-height:48px;padding:10px 18px;border-radius:12px">Khi nào nên gặp chuyên gia?</a>`+
+    `<a href="#refocus" data-act="gb" data-v="hieulam" class="btn lift" style="min-height:48px;padding:10px 18px;border-radius:12px;background:#fff;color:var(--navy)">Giải mã những hiểu lầm phổ biến</a>`+
+    `<button type="button" data-act="restart" style="min-height:44px;padding:8px 4px;background:none;border:0;color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer">Chơi lại từ đầu</button></div>`+
+    `<div style="flex:1 1 360px;min-width:0"><label for="feedback" style="display:block;font-weight:700;color:var(--navy)">Nếu có thắc mắc hoặc muốn chia sẻ, hãy ghi cho RE:SET biết nhé</label><textarea id="feedback" rows="4" placeholder="Điều mình còn thắc mắc là…" style="margin-top:8px"></textarea>`+
+    `<div style="margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:12px"><button type="button" id="send" class="btn btn-navy lift" data-act="send" style="min-height:48px;padding:10px 20px;border-radius:12px" ${S.fb.trim()&&!S.sent?'':'disabled'}>Gửi cho RE:SET</button>`+
+    `<span id="sent-msg" style="font-size:14px;font-weight:600;color:var(--navy)" ${S.sent?'':'hidden'}>${CONFIG.feedbackEndpoint?'Đã gửi. Cảm ơn bạn đã chia sẻ!':'Đã ghi nhận. Cảm ơn bạn đã chia sẻ!'}</span></div></div></div></div>`;
+}
+
+function nextInfo(d){
+  const s=S;let ok=false,hint='',label='';
+  if(s.step===1){ok=d.picked.length>0;hint=ok?'Folder đang có '+d.picked.length+' thẻ':'Gỡ ít nhất một thẻ khỏi tường';label='Mở khóa thử thách 2'}
+  if(s.step===2){const left=d.picked.filter(x=>!s.folder[x.id]).length;ok=left===0;hint=ok?'Đã xếp xong':'Còn '+left+' thẻ trong folder';label='Mở khóa thử thách 3'}
+  if(s.step===3){const left=d.picked.filter(x=>!d.ctxAny(x.id)).length;ok=left===0;hint=ok?(d.afterCtx.length?d.afterCtx.length+' thẻ đi tiếp':'Không còn thẻ nào đi tiếp'):'Còn '+left+' thẻ chưa có sticker';label=d.afterCtx.length||!ok?'Mở khóa thử thách 4':'Xem kết quả'}
+  if(s.step===4){const left=d.afterCtx.filter(x=>!s.dur[x.id]).length;ok=left===0;hint=ok?(d.afterDur.length?d.afterDur.length+' thẻ đi tiếp':'Không còn thẻ nào đi tiếp'):'Còn '+left+' thẻ chưa đặt vào đồng hồ';label=d.afterDur.length||!ok?'Mở khóa thử thách 5':'Xem kết quả'}
+  if(s.step===5){const left=d.afterDur.filter(x=>!s.imp[x.id]).length;ok=left===0&&!!s.level;hint=left?'Còn '+left+' thẻ chưa đặt':!s.level?'Chọn mức độ ảnh hưởng':'Sẵn sàng mở khóa';label='Xem kết quả hành trình'}
+  return {ok,hint,label};
+}
+
+/* ----- game actions ----- */
+function goTo(n){S.step=n;S.maxStep=Math.max(S.maxStep,Math.min(n,5));S.sel=null;renderGame();scrollGame()}
+function scrollGame(){const g=$('#game');const r=g.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.6)g.scrollIntoView({behavior:'smooth',block:'start'})}
+function tap(kind,id){
+  if(kind==='note'){
+    if(S.step===1){S.picked[id]=!S.picked[id];S.sel=null;return renderGame()}
+    if(S.step===3&&S.sel&&S.sel.kind==='sticker') return drop('sticker',S.sel.id,'note:'+id);
+  }
+  const same=S.sel&&S.sel.kind===kind&&S.sel.id===id;
+  S.sel=same?null:{kind,id};renderGame();
+}
+function drop(kind,id,zone){
+  const cut=zone.indexOf(':'), zt=cut<0?zone:zone.slice(0,cut), zv=cut<0?'':zone.slice(cut+1);
+  S.sel=null;
+  if(kind==='note'){
+    if(S.step===1){if(zt==='hand')S.picked[id]=true;if(zt==='wall')S.picked[id]=false}
+    else if(S.step===2||S.step===4||S.step===5){
+      const key=S.step===2?'folder':S.step===4?'dur':'imp', want=S.step===2?'folder':S.step===4?'clock':'impact';
+      if(zt===want)S[key][id]=zv; else if(zt==='tray')delete S[key][id];
+    } else if(S.step===3&&zt==='trash') S.ctx[id]={khongnho:true};
+  } else if(kind==='sticker'&&zt==='note'&&S.step===3){
+    const cur=S.ctx[zv]||{}, nx={};ENV.forEach(k=>{if(cur[k])nx[k]=true});nx[id]=true;S.ctx[zv]=nx;
+  }
+  renderGame();
+}
+function next(){const d=D();
+  if(S.step===3&&d.afterCtx.length===0){S.step=6;S.sel=null;renderGame();return scrollGame()}
+  if(S.step===4&&d.afterDur.length===0){S.step=6;S.sel=null;renderGame();return scrollGame()}
+  goTo(S.step+1);
+}
+function back(){if(S.step===6){S.step=S.maxStep}else S.step=Math.max(0,S.step-1);S.sel=null;renderGame();scrollGame()}
+function restart(){Object.assign(S,{step:1,maxStep:1,picked:{},folder:{},ctx:{},dur:{},imp:{},level:null,sel:null,fb:'',sent:false});renderGame();scrollGame()}
+async function send(){
+  if(!S.fb.trim())return;
+  if(CONFIG.feedbackEndpoint){
+    const d=D();
+    try{const r=await fetch(CONFIG.feedbackEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({message:S.fb,the_chon:names(d.picked),di_het_hanh_trinh:names(d.afterDur),muc_do:S.level||''})});
+      if(!r.ok)throw new Error(r.status);}
+    catch(e){const m=$('#sent-msg');m.hidden=false;m.textContent='Chưa gửi được. Kiểm tra kết nối mạng rồi thử lại nhé.';return}
+  }
+  S.sent=true;renderGame();
+}
+
+/* ----- drag & drop (pointer events; DOM is only re-rendered on drop) ----- */
+const game=$('#game');
+let drag=null, hotEl=null;
+function zoneAt(x,y,self){
+  const els=document.elementsFromPoint?document.elementsFromPoint(x,y):[];
+  for(const el of els){if(self.contains(el))continue;const z=el.closest&&el.closest('[data-zone]');if(z&&!self.contains(z))return z}
+  return null;
+}
+game.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('[data-drag]');if(!el)return;
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  try{el.setPointerCapture(e.pointerId)}catch(err){}
+  drag={kind:el.dataset.drag,id:el.dataset.id,sx:e.clientX,sy:e.clientY,moved:false,el};
+});
+game.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.sx, dy=e.clientY-drag.sy;
+  if(!drag.moved){
+    if(Math.abs(dx)+Math.abs(dy)<8)return;
+    drag.moved=true;
+    const el=drag.el;el.classList.add('dragging');el.classList.remove('sel');
+    if(S.sel){S.sel=null;game.querySelectorAll('.sel').forEach(n=>n.classList.remove('sel'))}
+    game.dataset.carry=drag.kind;
+    const sw=el.closest('.sway');if(sw)sw.style.animationPlayState='paused';
+    const slot=el.closest('.hangslot');if(slot){slot.style.zIndex=50;const c=slot.querySelector('.cast');if(c)c.style.opacity=0}
+    const tl=el.closest('.tilt');if(tl){tl.classList.remove('tilt')}
+    const bar=el.closest('.stkbar');if(bar)bar.style.zIndex=70;
+  }
+  const r=drag.kind==='sticker'?-6:-4, sc=drag.kind==='sticker'?1.08:1.06;
+  drag.el.style.transform=`translate(${dx}px,${dy}px) rotate(${r}deg) scale(${sc})`;
+  const z=zoneAt(e.clientX,e.clientY,drag.el);
+  if(z!==hotEl){if(hotEl)hotEl.classList.remove('hot');hotEl=z;if(z)z.classList.add('hot')}
+});
+function endDrag(e){
+  if(!drag)return;const d=drag;drag=null;
+  try{d.el.releasePointerCapture(e.pointerId)}catch(err){}
+  if(hotEl){hotEl.classList.remove('hot')}
+  const z=e.type==='pointercancel'?null:hotEl;hotEl=null;
+  if(!d.moved){if(e.type!=='pointercancel')tap(d.kind,d.id);return}
+  if(z)drop(d.kind,d.id,z.dataset.zone); else renderGame();
+}
+game.addEventListener('pointerup',endDrag);
+game.addEventListener('pointercancel',endDrag);
+game.addEventListener('click',e=>{
+  const dr=e.target.closest('[data-drag]');
+  if(dr){if(e.detail===0)tap(dr.dataset.drag,dr.dataset.id);return}   /* keyboard activation */
+});
+
+/* ================= GUIDEBOOK ================= */
+const GB=[{id:'tongquan',label:'Tổng quan'},{id:'phanloai',label:'Phân loại'},{id:'hieulam',label:'Hiểu lầm & thực tế'},{id:'hotro',label:'Tìm hỗ trợ'},{id:'nguon',label:'Nguồn tham khảo'}];
+const BRAIN=[
+  {t:'Khó tạo động lực theo ý muốn',d:'Não khó khởi động động lực cho những việc có phần thưởng ở xa, lặp lại hoặc nhàm chán, nhưng lại phản ứng mạnh với điều mới lạ hoặc phần thưởng tức thì.'},
+  {t:'Khó điều hòa chú ý',d:'Khó phân bổ sự tập trung theo ý muốn: dễ phân tâm khi chán, nhưng có thể tập trung khi hứng thú. Một phần lý do nằm ở mạng lưới chế độ mặc định (default mode network), vùng não hoạt động khi ta không tập trung vào việc cụ thể bên ngoài. Ở người có ADHD, mạng lưới này không “tắt” gọn khi cần tập trung.'},
+  {t:'Khó giữ thông tin trong đầu',d:'Bộ phận điều hành trung tâm, “nhạc trưởng” của trí nhớ làm việc, hoạt động kém hiệu quả hơn. Vì vậy bị ngắt quãng là quên việc đang định làm, dễ bỏ sót chi tiết, khó giữ nhiều bước hướng dẫn cùng lúc.'},
+  {t:'Khó kiểm soát xung động',d:'Cơ chế “phanh hãm” phản ứng ít hiệu quả hơn, nên dễ hành động hoặc nói trước khi kịp cân nhắc.'},
+  {t:'Khó cảm nhận thời gian',d:'Cảm nhận về thời gian mơ hồ và không ổn định, thay đổi theo mức độ tập trung và hứng thú; khó ước lượng thời gian, lập kế hoạch và quản lý hạn chót.'}
+];
+const TYPES=[
+  {id:'inatt',label:'Giảm chú ý',en:'Inattentive type',desc:'Chủ yếu là khó khăn về tập trung và xử lý thông tin; ít bộc lộ hành vi tăng động hay bốc đồng. Dạng này thường được ghi nhận ở nữ giới nhiều hơn.',b:['Dễ phân tâm bởi kích thích bên ngoài, nhanh chán, hay bỏ sót chi tiết.','Khó tập trung vào một nhiệm vụ cố định như đọc sách, làm bài tập.','Xử lý và tiếp thu thông tin mới chậm hơn; dễ gặp sự cố khi nghe chỉ dẫn.','Trông như đang mơ mộng, có vẻ không chú ý khi người khác nói chuyện.','Hay làm mất đồ dùng cần thiết như sách vở, bút, tài liệu; khó sắp xếp suy nghĩ.']},
+  {id:'hyper',label:'Tăng động – bốc đồng',en:'Hyperactive-Impulsive type',desc:'Nổi bật bởi sự hiếu động quá mức và hành vi bốc đồng; dấu hiệu thiếu chú ý thường mờ nhạt hơn. Dạng này phổ biến ở nam giới hơn.',b:['Luôn bồn chồn, cựa quậy tay chân, rất khó ngồi yên một chỗ.','Nói liên tục; hay táy máy đồ vật xung quanh kể cả khi không phù hợp.','Khó tham gia hoạt động đòi hỏi sự tĩnh lặng; thiếu kiên nhẫn, luôn muốn di chuyển.','Hành động bột phát mà không lường trước hậu quả.','Hay buột miệng nói chen ngang hoặc nhận xét chưa phù hợp với hoàn cảnh.']},
+  {id:'comb',label:'Kết hợp',en:'Combined type',desc:'Biểu hiện đồng thời cả hai nhóm triệu chứng: vừa giảm chú ý, vừa tăng động và bốc đồng.',b:['Biểu hiện thiếu tập trung lẫn tăng động diễn ra thường xuyên, rõ nét.','Ảnh hưởng rõ rệt đến nhiều môi trường: gia đình, trường học, nơi làm việc và các mối quan hệ.','Là dạng phổ biến nhất ở trẻ em, gặp ở bé trai nhiều hơn bé gái.']}
+];
+const MYTHS=[
+  {m:'ADHD chỉ xảy ra ở trẻ em.',f:'ADHD là rối loạn phát triển thần kinh kéo dài suốt đời; nhiều triệu chứng vẫn tiếp diễn ở tuổi trưởng thành nhưng kín đáo hơn. Nhiều trường hợp chỉ được phát hiện khi trưởng thành, sau khi những cấu trúc hỗ trợ bên ngoài như lịch học, lời nhắc của phụ huynh dần biến mất.'},
+  {m:'Người ADHD hoàn toàn không thể tập trung.',f:'Họ gặp khó khăn trong việc điều hòa sự chú ý. Khi gặp chủ đề yêu thích, họ có thể rơi vào trạng thái “siêu tập trung” (hyperfocus).'},
+  {m:'ADHD là do lười biếng, thiếu ý chí.',f:'Đây là khác biệt về cách não bộ vận hành, không phản ánh tư cách đạo đức hay sự nỗ lực của một người.'},
+  {m:'Làm một bài test trên mạng là biết mình có ADHD hay không.',f:'Không bài kiểm tra online nào thay thế được quy trình chẩn đoán lâm sàng của chuyên gia. Hãy xem bài test có được nghiên cứu kiểm chứng không; kể cả có, nó cũng chỉ cho thấy nghi ngờ, không thể kết luận cho đến khi gặp chuyên gia.'}
+];
+const PREP=[
+  {l:'Vấn đề cốt lõi',q:'Những trở ngại lớn nhất tôi đang gặp phải là gì?'},
+  {l:'Thời gian khởi phát',q:'Các dấu hiệu bắt đầu từ khi nào? Thời đi học tôi có gặp tình trạng tương tự không?'},
+  {l:'Môi trường tác động',q:'Khó khăn bộc lộ rõ nhất ở đâu: nhà, trường học hay nơi làm việc?'},
+  {l:'Mức độ ảnh hưởng',q:'Nó tác động cụ thể ra sao đến công việc, học tập và các mối quan hệ?'},
+  {l:'Các nỗ lực tự thân',q:'Tôi đã thử những giải pháp nào (lập kế hoạch, dùng ứng dụng…) và kết quả ra sao?'}
+];
+function renderGB(){
+  $('#gb-tabs').innerHTML=GB.map(t=>`<button type="button" role="tab" class="gb-tab" id="tab-${t.id}" aria-controls="gb-panel" aria-selected="${S.gb===t.id}" tabindex="${S.gb===t.id?0:-1}" data-act="gb" data-v="${t.id}">${t.label}</button>`).join('');
+  $('#gb-panel').setAttribute('aria-labelledby','tab-'+S.gb);
+  let h='';
+  if(S.gb==='tongquan'){
+    h=`<div class="unlock row-wrap"><div style="flex:1 1 420px"><h3 class="h-3">ADHD là gì?</h3><p style="margin:10px 0 0;max-width:62ch">ADHD (rối loạn tăng động giảm chú ý) là một rối loạn phát triển thần kinh, biểu hiện qua những khó khăn dai dẳng trong chú ý và/hoặc tăng động – bốc đồng, vượt quá mức phù hợp với độ tuổi và mức phát triển của một người.</p><p style="margin:12px 0 0;max-width:62ch">ADHD thường biểu hiện ở hai nhóm chính: giảm chú ý và tăng động – bốc đồng. Một người có thể nổi bật ở một nhóm, hoặc có biểu hiện rõ ở cả hai.</p>`+
+      `<h4 style="margin:28px 0 12px;font-family:var(--f-head);font-weight:700;font-size:24px;color:var(--red)">Tiêu chí theo ICD-11 của WHO</h4><div class="crit"><div><b>Trước 12 tuổi</b>Các biểu hiện bắt đầu từ thời thơ ấu.</div><div><b>Ít nhất 6 tháng</b>Kéo dài dai dẳng, không thoáng qua.</div><div><b>Nhiều môi trường</b>Ở nhà, ở trường, nơi làm việc, với bạn bè.</div><div><b>Ảnh hưởng đáng kể</b>Đến học tập, công việc hoặc đời sống.</div><div><b>Không do nguyên nhân khác</b>Không được giải thích tốt hơn bởi một rối loạn khác.</div></div></div>`+
+      `<div style="flex:1 1 380px"><h3 class="h-3">Định hình lại góc nhìn</h3><p style="margin:10px 0 16px">ADHD không phải là “lười biếng” hay “thiếu ý chí”. Đó là khác biệt trong cách não bộ vận hành:</p><div style="display:flex;flex-direction:column;gap:8px">`+
+      BRAIN.map((b,i)=>{const o=S.brain===i;return `<div class="acc"><button type="button" data-act="brain" data-v="${i}" aria-expanded="${o}"><span>${b.t}</span><span class="mono" aria-hidden="true" style="font-size:20px;line-height:1">${o?'–':'+'}</span></button>${o?`<p class="unlock">${b.d}</p>`:''}</div>`}).join('')+`</div></div></div>`;
+  } else if(S.gb==='phanloai'){
+    const t=TYPES.find(x=>x.id===S.type)||TYPES[0];
+    h=`<div class="unlock"><h3 class="h-3">Ba dạng chính của ADHD</h3><p style="margin:8px 0 18px;max-width:62ch">Mỗi dạng có những đặc trưng hành vi khác nhau. Chọn một dạng để xem biểu hiện cốt lõi.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">`+
+      TYPES.map(x=>`<button type="button" class="chip" data-act="type" data-v="${x.id}" aria-pressed="${x.id===t.id}" style="font-family:var(--f-head);font-weight:700;font-size:20px;padding:8px 18px">${x.label}</button>`).join('')+
+      `</div><div class="unlock row-wrap" style="gap:28px"><div style="flex:1 1 300px"><p class="mono" style="margin:0;font-size:13px;color:var(--muted)">${t.en}</p><p style="margin:2px 0 0;font-family:var(--f-head);font-weight:800;font-size:44px;line-height:1;text-transform:uppercase;color:var(--red)">${t.label}</p><p style="margin:14px 0 0;max-width:46ch">${t.desc}</p></div>`+
+      `<ul class="bullets">${t.b.map(x=>`<li><span>${x}</span></li>`).join('')}</ul></div><p style="margin:22px 0 0;font-size:15px;color:var(--muted)">Lưu ý: biểu hiện có thể thay đổi và chuyển dịch theo thời gian phát triển của mỗi người.</p></div>`;
+  } else if(S.gb==='hieulam'){
+    h=`<div class="unlock"><h3 class="h-3">Hiểu lầm và thực tế</h3><p style="margin:8px 0 20px;max-width:62ch">Lật từng thẻ để xem khoa học nói gì về những điều thường được chia sẻ trên mạng.</p><div class="myths">`+
+      MYTHS.map((m,i)=>{const o=!!S.myth[i];return `<div class="myth${o?' open':''}">`+(o?`<p class="mono" style="margin:0;font-size:12.5px;font-weight:700;color:var(--sky)">Thực tế khoa học</p><p class="unlock" style="margin:6px 0 0;font-size:15px;line-height:1.55">${m.f}</p>`:`<p class="mono" style="margin:0;font-size:12.5px;font-weight:700;color:var(--red)">Hiểu lầm</p><p style="margin:6px 0 0;font-family:var(--f-head);font-weight:700;font-size:28px;line-height:1.1;color:var(--navy)">“${m.m}”</p>`)+
+        `<button type="button" data-act="myth" data-v="${i}" aria-expanded="${o}">${o?'Xem lại hiểu lầm':'Lật thẻ xem thực tế'}</button></div>`}).join('')+`</div></div>`;
+  } else if(S.gb==='hotro'){
+    const pc=PREP.filter((_,i)=>S.prep[i]).length;
+    h=`<div class="unlock" style="display:flex;flex-direction:column;gap:36px"><div><h3 class="h-3">Khi nào nên gặp chuyên gia?</h3><p style="margin:8px 0 16px;max-width:62ch">Bạn không cần tin chắc mình có ADHD mới đi khám. Hãy cân nhắc đặt lịch hẹn khi các khó khăn:</p>`+
+      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><div class="box-w"><b>Kéo dài và lặp lại</b>Không phải biến động cảm xúc nhất thời trong vài ngày.</div><div class="box-w"><b>Xảy ra ở nhiều bối cảnh</b>Xuất hiện ở nơi làm việc, trường học và đời sống gia đình.</div><div class="box-w"><b>Gây suy giảm chức năng</b>Khiến hiệu suất tụt dốc, ảnh hưởng nghiêm trọng đến các mối quan hệ.</div><div class="box-w"><b>Không cải thiện</b>Vẫn tiếp diễn dù bạn đã chủ động đổi cách quản lý hay lối sống.</div></div></div>`+
+      `<div class="row-wrap" style="gap:32px"><div style="flex:1 1 420px"><h3 class="h-3" style="margin-bottom:14px">Quy trình đánh giá lâm sàng</h3><ol class="flow">`+
+      [['Khám lâm sàng hiện tại','rà soát các triệu chứng và mức độ cản trở sinh hoạt thường nhật.'],['Khai thác bệnh sử phát triển','xem các dấu hiệu tương tự có từng xuất hiện trước 12 tuổi hay không.'],['Đánh giá đa chiều','kiểm tra mức độ ảnh hưởng qua các môi trường khác nhau.'],['Thang đo chuẩn hóa','áp dụng bảng kiểm, bài test tâm lý được công nhận quốc tế.'],['Chẩn đoán phân biệt','loại trừ các nguyên nhân có biểu hiện tương tự như rối loạn lo âu, trầm cảm, thiếu ngủ, bệnh lý tuyến giáp.'],['Kết luận chuyên môn','đưa ra kết luận tổng thể và xây dựng hướng can thiệp phù hợp.']].map((x,i)=>`<li><span>${i+1}</span><span><strong>${x[0]}:</strong> ${x[1]}</span></li>`).join('')+
+      `</ol></div><div style="flex:1 1 360px;display:flex;flex-direction:column;gap:14px"><h3 class="h-3">Ai có thể hỗ trợ bạn?</h3><div class="box-s"><b>Bác sĩ tâm thần</b>Bác sĩ đa khoa định hướng tâm thần, hoặc bác sĩ chuyên khoa tâm thần I, II. Đánh giá, chẩn đoán và kê thuốc.</div><div class="box-s"><b>Nhà tâm lý lâm sàng, nhà tham vấn, nhân viên công tác xã hội lâm sàng</b>Có bằng thạc sĩ trở lên. Đánh giá, thực hiện liệu pháp tâm lý và huấn luyện kỹ năng quản lý ADHD cho người bệnh và gia đình.</div><p style="margin:0;font-size:14.5px"><strong>Điều trị:</strong> WHO khuyến nghị phối hợp thuốc do bác sĩ tâm thần kê với các can thiệp tâm lý xã hội, như liệu pháp nhận thức hành vi (CBT) và kỹ năng quản lý ADHD cho người bệnh và gia đình.</p></div></div>`+
+      `<div><div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px"><h3 class="h-3">Phiếu chuẩn bị trước buổi khám</h3><span class="mono" style="font-size:14px;font-weight:700;color:var(--red)">Đã chuẩn bị ${pc}/5</span></div><p style="margin:6px 0 14px;max-width:62ch">Ghi chú trước những câu hỏi này để buổi làm việc với chuyên gia hiệu quả hơn. Đánh dấu khi bạn đã có câu trả lời.</p><div style="display:flex;flex-direction:column;gap:8px">`+
+      PREP.map((p,i)=>{const on=!!S.prep[i];return `<button type="button" class="prep" data-act="prep" data-v="${i}" aria-pressed="${on}"><span class="box">${on?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>':''}</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700;color:var(--navy)">${p.l}</span><span style="font-size:14.5px">${p.q}</span></span></button>`}).join('')+`</div></div></div>`;
+  } else {
+    const lib=CONFIG.dataLibraryUrl;
+    h=`<div class="unlock"><h3 class="h-3">Nguồn tham khảo uy tín</h3><p style="margin:8px 0 18px;max-width:62ch">Ưu tiên thông tin y khoa dựa trên bằng chứng khoa học từ các tổ chức chuyên môn.</p><div class="src">`+
+      `<a class="lift" target="_blank" rel="noopener" href="https://www.who.int/standards/classifications/classification-of-diseases"><b>WHO – ICD-11</b>Tổ chức Y tế Thế giới. Bảng phân loại bệnh quốc tế và mô tả lâm sàng, yêu cầu chẩn đoán (CDDR).</a>`+
+      `<a class="lift" target="_blank" rel="noopener" href="https://www.nimh.nih.gov/health/topics/attention-deficit-hyperactivity-disorder-adhd"><b>NIMH</b>Viện Sức khỏe Tâm thần Quốc gia Hoa Kỳ. Chuyên sâu về cơ chế, triệu chứng và các phương pháp trị liệu.</a>`+
+      `<a class="lift" target="_blank" rel="noopener" href="https://www.cdc.gov/adhd/"><b>CDC</b>Trung tâm Kiểm soát và Phòng ngừa Dịch bệnh Hoa Kỳ. Tài liệu về chẩn đoán, hỗ trợ học đường và sinh hoạt.</a>`+
+      `<a class="lift dark" ${lib?`target="_blank" rel="noopener" href="${esc(lib)}"`:'href="#refocus"'}><b>Kho dữ liệu RE:FOCUS</b>Tài liệu nghiên cứu gốc, hướng dẫn thực hành lâm sàng và nghiên cứu thần kinh học liên quan.${lib?'':' (Sắp cập nhật)'}</a>`+
+      `</div><p style="margin:22px 0 0;font-size:14.5px;max-width:72ch;color:var(--muted)">Nội dung nhằm cung cấp thông tin và định hướng tìm hiểu, không thay thế cho quá trình đánh giá hoặc chẩn đoán chuyên môn.</p></div>`;
+  }
+  $('#gb-panel').innerHTML=h;
+}
+$('#gb-tabs').addEventListener('keydown',e=>{
+  const i=GB.findIndex(t=>t.id===S.gb);let j=-1;
+  if(e.key==='ArrowRight')j=(i+1)%GB.length;if(e.key==='ArrowLeft')j=(i-1+GB.length)%GB.length;
+  if(j>=0){e.preventDefault();S.gb=GB[j].id;save();renderGB();$('#tab-'+S.gb).focus()}
+});
+
+/* ================= RE:NEWS ================= */
+const NEWS=[
+  {c:'ADHD 101',k:'101',t:'Biểu hiện, đánh giá và chẩn đoán: ba bước không thể gộp làm một',e:'Nhận ra một biểu hiện mới chỉ là điểm bắt đầu. Đánh giá và chẩn đoán là việc của chuyên gia, qua nhiều bước phối hợp.',go:['gb','hotro']},
+  {c:'ADHD 101',k:'101',t:'Vì sao người có ADHD vẫn có thể “siêu tập trung”?',e:'ADHD là khó khăn trong điều hòa chú ý, không phải mất hoàn toàn khả năng tập trung.',go:['gb','hieulam']},
+  {c:'Giải mã hiểu lầm',k:'myth',t:'Làm bài test ADHD trên mạng: nên hiểu kết quả thế nào?',e:'Một bài test online, kể cả đã được kiểm chứng, chỉ cho thấy nghi ngờ. Nó không thay thế được đánh giá lâm sàng.',go:['gb','hieulam']},
+  {c:'Giải mã hiểu lầm',k:'myth',t:'ADHD không biến mất khi bạn lớn lên',e:'Nhiều trường hợp chỉ được nhận ra ở tuổi trưởng thành, khi những cấu trúc hỗ trợ bên ngoài dần không còn.',go:['gb','hieulam']},
+  {c:'Tìm hỗ trợ',k:'help',t:'Chuẩn bị gì trước buổi gặp bác sĩ hoặc nhà tâm lý?',e:'Năm câu hỏi giúp buổi làm việc với chuyên gia rõ ràng và hiệu quả hơn.',go:['gb','hotro']},
+  {c:'Tìm hỗ trợ',k:'help',t:'Bác sĩ tâm thần và nhà tâm lý lâm sàng khác nhau thế nào?',e:'Ai chẩn đoán, ai kê thuốc, ai đồng hành trị liệu: hiểu đúng để tìm đúng người.',go:['gb','hotro']}
+];
+const NF=[{id:'all',label:'Tất cả'},{id:'101',label:'ADHD 101'},{id:'myth',label:'Giải mã hiểu lầm'},{id:'help',label:'Tìm hỗ trợ'}];
+function renderNews(){
+  $('#news-filters').innerHTML=NF.map(f=>`<button type="button" class="chip" data-act="news" data-v="${f.id}" aria-pressed="${S.news===f.id}" style="border-radius:999px;padding:8px 16px">${f.label}</button>`).join('');
+  $('#news').innerHTML=NEWS.filter(n=>S.news==='all'||n.k===S.news).map(n=>`<article class="unlock"><div class="cat">${n.c}</div><div class="nb"><h3>${n.t}</h3><p>${n.e}</p><a href="#refocus" data-act="${n.go[0]}" data-v="${n.go[1]}" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--red);text-underline-offset:4px">Đọc trong RE:FOCUS</a></div></article>`).join('');
+}
+
+/* ================= global click actions ================= */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-act]');if(!a||a.disabled)return;
+  const v=a.dataset.v;
+  switch(a.dataset.act){
+    case 'road': if(S.road!==+v){S.road=+v;renderGame()} break;
+    case 'start': goTo(1); break;
+    case 'goto': S.step=+v;S.sel=null;renderGame(); break;
+    case 'next': next(); break;
+    case 'back': back(); break;
+    case 'restart': restart(); break;
+    case 'place': if(S.sel)drop(S.sel.kind,S.sel.id,v); break;
+    case 'peel': if(S.sel&&S.sel.kind==='note'){S.ctx[S.sel.id]={};S.sel=null;renderGame()} break;
+    case 'level': S.level=v;renderGame(); break;
+    case 'send': send(); break;
+    case 'gb': S.gb=v;save();renderGB(); break;
+    case 'brain': S.brain=S.brain===+v?-1:+v;save();renderGB(); break;
+    case 'type': S.type=v;save();renderGB(); break;
+    case 'myth': S.myth[v]=!S.myth[v];save();renderGB(); break;
+    case 'prep': S.prep[v]=!S.prep[v];save();renderGB(); break;
+    case 'news': S.news=v;save();renderNews(); break;
+  }
+});
+/* road preview on hover (desktop) */
+game.addEventListener('mouseover',e=>{const b=e.target.closest('.road-badge');if(b&&S.road!==+b.dataset.v){S.road=+b.dataset.v;renderGame()}});
+
+mq.addEventListener?mq.addEventListener('change',e=>{mobile=e.matches;renderGame()}):mq.addListener(e=>{mobile=e.matches;renderGame()});
+
+renderWord(); renderGame(); renderGB(); renderNews();
+})();
+</script>
+</body>
+</html>
