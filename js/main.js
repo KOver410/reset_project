@@ -20,7 +20,8 @@ document.addEventListener('click',e=>{
   const v=a.dataset.v;
   switch(a.dataset.act){
     case 'road': if(S.road!==+v){S.road=+v;G.render()} break;
-    case 'start': G.goTo(1); break;
+    case 'start': G.begin(); break;
+    case 'unreg': S.reg=false;G.render(); break;
     case 'goto': S.step=+v;S.sel=null;G.render(); break;
     case 'next': G.next(); break;
     case 'back': G.back(); break;

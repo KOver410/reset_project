@@ -29,6 +29,22 @@ function D(){
   const durDropped=afterCtx.filter(x=>S.dur[x.id]&&S.dur[x.id]!=='tren6');
   return {picked,envCount,ctxAny,afterCtx,ctxDropped,afterDur,durDropped};
 }
+const endOf=d=>d.afterCtx.length===0?'ctx':d.afterDur.length===0?'dur':'full';
+const lbl=(arr,id)=>{const x=arr.find(x=>x.id===id);return x?x.label:''};
+
+/* tóm tắt lựa chọn từng chặng (1–5) hoặc kết quả (6) để gửi lên Google Sheet */
+function summary(n){
+  const d=D(), list=a=>a.length?names(a):'không có';
+  if(n===1) return {choices:list(d.picked),outcome:d.picked.length+' thẻ vào folder'};
+  if(n===2) return {choices:d.picked.map(x=>x.label+' → '+(S.folder[x.id]||'?')).join('; '),outcome:''};
+  if(n===3) return {choices:d.picked.map(x=>{const c=S.ctx[x.id]||{};return x.label+': '+(c.khongnho?'Không nhớ rõ':STK.filter(k=>c[k.id]).map(k=>k.label).join(' + ')||'?')}).join('; '),
+    outcome:'Đi tiếp: '+list(d.afterCtx)+' | Hòm thư: '+list(d.ctxDropped)};
+  if(n===4) return {choices:d.afterCtx.map(x=>x.label+': '+(lbl(DUR,S.dur[x.id])||'?')).join('; '),outcome:'Đi tiếp: '+list(d.afterDur)+' | Hòm thư: '+list(d.durDropped)};
+  if(n===5) return {choices:d.afterDur.map(x=>x.label+' → '+(S.imp[x.id]||'?')).join('; '),outcome:'Mức độ: '+lbl(LEVELS,S.level)};
+  const e=endOf(d);
+  return {endedAt:e,ended:{ctx:'Hòm thư ở chặng 3 (bối cảnh)',dur:'Hòm thư ở chặng 4 (thời gian)',full:'Đi hết 5 chặng'}[e],
+    picked:list(d.picked),final:e==='full'?list(d.afterDur):'không có',level:e==='full'?lbl(LEVELS,S.level):''};
+}
 
 function note(sym,size,o={}){
   const i=idx[sym.id], Dm=(R.mobile?DIM_M:DIM_D)[size];
@@ -48,7 +64,7 @@ function renderGame(){
   $('#progress').textContent=PROGRESS[s.step];
   game.dataset.carry=s.sel?s.sel.kind:'';
   let h='';
-  const endedAt=d.afterCtx.length===0?'ctx':d.afterDur.length===0?'dur':'full';
+  const endedAt=endOf(d);
 
   /* yarn progress */
   if(s.step>=1){
@@ -62,7 +78,7 @@ function renderGame(){
         return `<div class="knot" style="left:${left}%"><button type="button" data-act="goto" data-v="${n}" class="${reached?'reached':''}${cur?' current':''}" ${(!reached||cur)?'disabled':''} aria-label="Thử thách ${n}: ${KL[i]}">${n}</button><span>${KL[i]}</span></div>`}).join('')+`</div>`;
   }
 
-  if(s.step===0) h+=intro();
+  if(s.step===0) h+=s.reg?reg():intro();
   else if(s.step===1) h+=step1(d);
   else if(s.step===3) h+=step3(d);
   else if(s.step===2||s.step===4||s.step===5) h+=zoneStep(d);
@@ -78,7 +94,9 @@ function renderGame(){
   R.fx.reveal(body,'.road-cell,.preview,.g-title,.g-intro,.hangslot,.hand-wrap,.tray,.zone,.stkbar,.mailbox,.stat,blockquote,.navrow','scale');
   if(stepChanged)R.fx.morphHeight(body,h0);
   if(s.step===6&&lastStep!==6)R.fx.countUp(body.querySelectorAll('.stat b'));
+  if(lastStep!==s.step)R.track.gameStep(lastStep,s.step);
   lastStep=s.step;
+  const form=$('#reg'); if(form)bindReg(form);
   const fb=$('#feedback'); if(fb){fb.value=s.fb;fb.oninput=e=>{S.fb=e.target.value;S.sent=false;save();const b=$('#send');if(b)b.disabled=!S.fb.trim();const m=$('#sent-msg');if(m)m.hidden=true}}
   save();
 }
@@ -111,6 +129,29 @@ function intro(){
     `<p style="margin:0;font-family:var(--f-head);font-weight:800;font-size:${R.mobile?24:30}px;line-height:1.05;text-transform:uppercase;color:var(--navy)">${rs.t}</p>`+
     `<div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 24px"><div><p class="lbl-red">Bạn sẽ làm gì</p><p style="margin:4px 0 0;font-size:15px">${rs.doL}</p></div><div><p class="lbl-red">Bạn sẽ hiểu thêm</p><p style="margin:4px 0 0;font-size:15px">${rs.learn}</p></div></div></div>`+
     `<button type="button" class="btn btn-red lift" data-act="start" style="flex:1 1 200px;min-height:56px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l12 8-12 8z"></path></svg>Bắt đầu màn 1</button></div></div></div>`;
+}
+
+/* form người chơi trước màn 1 – mục * bắt buộc, kiểm tra bằng validation của trình duyệt */
+function reg(){
+  const p=S.player, v=k=>esc(p[k]||'');
+  const src=CONFIG.sourceOptions.map(o=>`<label class="chip chip-radio"><input type="radio" name="src" value="${esc(o)}" required ${p.src===o?'checked':''}><span>${esc(o)}</span></label>`).join('');
+  return `<div class="unlock"><h3 class="g-title">Trước khi bắt đầu</h3><p class="g-intro">Cho RE:SET biết một chút về bạn nhé. Mục có dấu <b style="color:var(--red)">*</b> là bắt buộc.</p>`+
+    `<form id="reg" class="reg"><div class="reg-grid">`+
+    `<label class="fld"><span>Họ và tên <b>*</b></span><input name="name" required maxlength="80" pattern=".*\\S.*" autocomplete="name" value="${v('name')}"></label>`+
+    `<label class="fld"><span>Tuổi <b>*</b></span><input name="age" type="number" inputmode="numeric" min="6" max="99" required value="${v('age')}"></label>`+
+    `<label class="fld fld-wide"><span>Email <i>(không bắt buộc)</i></span><input name="email" type="email" maxlength="120" autocomplete="email" value="${v('email')}"></label></div>`+
+    `<fieldset class="fld-set"><legend>Bạn biết đến RE:SET qua đâu? <b>*</b></legend><div class="reg-src">${src}</div>`+
+    `<input name="other" class="reg-other" aria-label="Nguồn khác" placeholder="Ghi rõ nguồn khác…" maxlength="120" value="${v('other')}" ${p.src==='Khác'?'required':'hidden'}></fieldset>`+
+    `<label class="reg-ok"><input type="checkbox" name="ok" required><span>Mình đồng ý để RE:SET lưu các thông tin trên cùng kết quả chơi để phục vụ dự án. Thông tin không được chia sẻ cho bên thứ ba.</span></label>`+
+    `<div class="navrow"><button type="button" class="btn-back" data-act="unreg">Quay lại</button><button type="submit" class="btn-next lift">Bắt đầu màn 1</button></div></form></div>`;
+}
+function bindReg(form){
+  const other=form.elements.other;
+  form.oninput=e=>{const t=e.target;if(t.name==='ok')return;
+    S.player[t.name]=t.value;
+    if(t.name==='src'){const on=t.value==='Khác';other.hidden=!on;other.required=on;if(on)other.focus()}
+    save()};
+  form.onsubmit=e=>{e.preventDefault();S.reg=false;R.track.start();goTo(1)};
 }
 
 function step1(d){
@@ -202,7 +243,7 @@ function result(d,endedAt){
     `<button type="button" data-act="restart" style="min-height:44px;padding:8px 4px;background:none;border:0;color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer">Chơi lại từ đầu</button></div>`+
     `<div style="flex:1 1 360px;min-width:0"><label for="feedback" style="display:block;font-weight:700;color:var(--navy)">Nếu có thắc mắc hoặc muốn chia sẻ, hãy ghi cho RE:SET biết nhé</label><textarea id="feedback" rows="4" placeholder="Điều mình còn thắc mắc là…" style="margin-top:8px"></textarea>`+
     `<div style="margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:12px"><button type="button" id="send" class="btn btn-navy lift" data-act="send" style="min-height:48px;padding:10px 20px;border-radius:12px" ${S.fb.trim()&&!S.sent?'':'disabled'}>Gửi cho RE:SET</button>`+
-    `<span id="sent-msg" style="font-size:14px;font-weight:600;color:var(--navy)" ${S.sent?'':'hidden'}>${CONFIG.feedbackEndpoint?'Đã gửi. Cảm ơn bạn đã chia sẻ!':'Đã ghi nhận. Cảm ơn bạn đã chia sẻ!'}</span></div></div></div></div>`;
+    `<span id="sent-msg" style="font-size:14px;font-weight:600;color:var(--navy)" ${S.sent?'':'hidden'}>${CONFIG.sheetEndpoint?'Đã gửi. Cảm ơn bạn đã chia sẻ!':'Đã ghi nhận. Cảm ơn bạn đã chia sẻ!'}</span></div></div></div></div>`;
 }
 
 function nextInfo(d){
@@ -246,17 +287,18 @@ function next(){const d=D();
   goTo(S.step+1);
 }
 function back(){if(S.step===6){S.step=S.maxStep}else S.step=Math.max(0,S.step-1);S.sel=null;renderGame();scrollGame()}
-function restart(){Object.assign(S,{step:1,maxStep:1,picked:{},folder:{},ctx:{},dur:{},imp:{},level:null,sel:null,fb:'',sent:false});renderGame();scrollGame()}
-async function send(){
+/* lượt chơi đang dở thì vào thẳng màn 1, chưa có thì hiện form người chơi */
+function begin(){if(S.play)return goTo(1);S.reg=true;renderGame();scrollGame()}
+/* chơi lại = lượt mới; xoá thông tin người chơi trước (máy dùng chung ở booth) */
+function restart(){Object.assign(S,{step:0,maxStep:0,picked:{},folder:{},ctx:{},dur:{},imp:{},level:null,sel:null,fb:'',sent:false,
+  reg:true,play:null,player:{name:'',age:'',email:'',src:'',other:''}});renderGame();scrollGame()}
+function send(){
   if(!S.fb.trim())return;
-  if(CONFIG.feedbackEndpoint){
-    const d=D();
-    try{const r=await fetch(CONFIG.feedbackEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({message:S.fb,the_chon:names(d.picked),di_het_hanh_trinh:names(d.afterDur),muc_do:S.level||''})});
-      if(!r.ok)throw new Error(r.status);}
-    catch(e){const m=$('#sent-msg');m.hidden=false;m.textContent='Chưa gửi được. Kiểm tra kết nối mạng rồi thử lại nhé.';return}
-  }
-  S.sent=true;renderGame();
+  const b=$('#send');if(b)b.disabled=true;
+  R.track.feedback(S.fb.trim(),ok=>{
+    if(ok){S.sent=true;return renderGame()}
+    const m=$('#sent-msg');m.hidden=false;m.textContent='Chưa gửi được. Kiểm tra kết nối mạng rồi thử lại nhé.';if(b)b.disabled=false;
+  });
 }
 
 /* ----- drag & drop (pointer events; DOM is only re-rendered on drop) ----- */
@@ -309,6 +351,9 @@ game.addEventListener('click',e=>{
 /* road preview on hover (desktop) */
 game.addEventListener('mouseover',e=>{const b=e.target.closest('.road-badge');if(b&&S.road!==+b.dataset.v){S.road=+b.dataset.v;renderGame()}});
 
-R.game={render:renderGame,goTo,next,back,restart,drop,send};
+/* tiến trình lưu từ trước khi có form người chơi → cho bắt đầu lại để có thông tin */
+if(S.step>0&&!S.play){S.step=0;S.maxStep=0}
+
+R.game={render:renderGame,goTo,begin,next,back,restart,drop,send,summary};
 
 })(window.RESET);

@@ -19,6 +19,7 @@ R.S=Object.assign({
   word:'tuchandoan', step:0, maxStep:0, road:1,
   picked:{}, folder:{}, ctx:{}, dur:{}, imp:{}, level:null,
   sel:null, fb:'', sent:false,
+  reg:false, player:{name:'',age:'',email:'',src:'',other:''}, play:null,
   gb:'tongquan', type:'inatt', myth:{}, brain:0, prep:{}, news:'all'
 }, (()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v){delete v.sel;return v}}catch(e){}return {}})());
 R.save=function(){try{const c=Object.assign({},R.S);delete c.sel;localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}};
