@@ -3,7 +3,7 @@
   --sky:#BFD3EE; --sky-2:#7FA2D6; --sky-hot:#A8C5EC; --muted:#3A447F; --pink:#FBE9E6; --wall:#F2EBC8;
   --f-head:"Barlow Condensed","Arial Narrow",sans-serif;
   --f-body:"Be Vietnam Pro",system-ui,sans-serif;
-  --f-mono:"Space Mono","Courier New",monospace;
+  --f-mono:var(--f-body); /* đồng nhất phông: tiêu đề Barlow Condensed, nội dung Be Vietnam Pro */
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -39,6 +39,13 @@ img{max-width:100%}
 .btn-navy{background:var(--navy);color:var(--cream)}.btn-navy:hover{color:var(--cream)}
 .btn-light{background:var(--paper);color:var(--navy)}
 .btn-red{background:var(--red);color:#fff;border-color:var(--red-dk)}
+/* nút CTA lớn ở hero */
+.btn-hero{min-height:88px;padding:18px 40px 16px;border-radius:20px;border:3px solid var(--red-dk);background:var(--red);color:#fff;font-family:var(--f-head);font-weight:800;font-size:clamp(26px,2.6vw,34px);line-height:1.05;letter-spacing:.02em;text-transform:uppercase;box-shadow:0 6px 0 var(--red-dk);gap:14px}
+.btn-hero:hover{color:#fff;background:#D02E35}
+.btn-hero.lift:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 9px 0 var(--red-dk)}
+.btn-hero svg{width:30px;height:30px;flex:none}
+.btn-hero.pulse{animation:pulse-hero 2.2s ease-out infinite}
+@keyframes pulse-hero{0%{box-shadow:0 6px 0 var(--red-dk),0 0 0 0 rgba(193,39,45,.5)}80%,100%{box-shadow:0 6px 0 var(--red-dk),0 0 0 20px rgba(193,39,45,0)}}
 .chip{min-height:44px;padding:9px 14px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;font-size:14.5px;line-height:1.25;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
 
@@ -72,6 +79,18 @@ section.card{border-radius:28px;border-top:10px solid var(--sky);padding:clamp(2
 .hot-w{position:absolute;padding:0;border:0;border-radius:4px;cursor:pointer;background:transparent;transition:background-color .15s}
 .hot-w:hover{background:rgba(36,48,122,.08)}
 .hot-w[aria-pressed="true"]{background:rgba(193,39,45,.08)}
+.hero-play{position:relative;flex:1 1 400px;min-width:0;align-self:center;padding:clamp(22px,3vw,34px);background:var(--navy);border-radius:24px;color:var(--cream);box-shadow:0 8px 0 var(--sky-2)}
+.hp-tag{margin:0;display:inline-block;padding:4px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:12.5px;font-weight:700}
+.hp-t{margin:14px 0 0;font-family:var(--f-head);font-weight:800;font-size:clamp(30px,3vw,40px);line-height:1.02;text-transform:uppercase;color:var(--cream)}
+.hp-d{margin:10px 0 0;font-size:15.5px;color:#DCE7F6}
+.hero-play .cta{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.hero-play .btn{width:100%}
+.hero-play .btn-light{min-height:52px;background:transparent;color:var(--cream);border-color:var(--sky)}
+.hero-play .btn-light:hover{color:#fff;background:rgba(255,255,255,.08)}
+/* Mạng xã hội nói gì về ADHD? (section riêng dưới minigame) */
+.mxh-grid{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center}
+.mxh-cloud{flex:999 1 560px;min-width:0}
+.mxh-note{flex:1 1 300px;min-width:0}
 .winbox{margin-top:16px;background:#fff;border:2px solid var(--navy);border-radius:14px;overflow:hidden}
 .winbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--sky);border-bottom:2px solid var(--navy)}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}
@@ -163,6 +182,7 @@ section.card{border-radius:28px;border-top:10px solid var(--sky);padding:clamp(2
 .zone{min-width:0;display:flex;flex-direction:column}
 .z-tab{align-self:flex-start;max-width:100%;min-height:42px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:0;border-radius:10px 10px 0 0;font-family:var(--f-head);font-weight:800;font-size:19px;line-height:1.05;text-align:left;cursor:default;background:var(--sky-2);color:var(--navy)}
 .z-tab.folder{font-size:22px}
+.z-sub{display:block;margin-top:2px;font-family:var(--f-body);font-style:italic;font-weight:500;font-size:12px;line-height:1.25;text-transform:none;letter-spacing:0;opacity:.85}
 .z-tab.clock{background:var(--navy);color:#fff}
 .z-tab.can{background:var(--red);color:#fff;cursor:pointer}
 .z-body{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:16px 8px;padding:16px 10px 12px;min-height:150px;border-radius:0 12px 12px 12px;background:var(--sky);transition:background-color .2s}
@@ -273,8 +293,23 @@ textarea{width:100%;padding:12px 14px;border:2px solid var(--navy);border-radius
 .values>div:last-child{border-bottom:0}
 .values b{display:block;font-family:var(--f-head);font-weight:800;font-size:clamp(48px,6vw,72px);line-height:.95;color:var(--navy)}
 .values p{margin:6px 0 0;font-size:15.5px}
-.adv{padding:14px 16px;background:var(--sky);border-radius:12px;font-size:14px}
-.adv b{display:block;color:var(--navy);font-size:16px}
+.advisors{margin-top:36px;padding:clamp(20px,3.5vw,36px);background:var(--navy);border-radius:22px;color:var(--cream);box-shadow:0 8px 0 var(--red)}
+.adv-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 24px;margin-bottom:20px}
+.adv-head h3{margin:0;font-family:var(--f-head);font-weight:800;font-size:clamp(36px,4.4vw,52px);line-height:1;text-transform:uppercase;color:var(--cream)}
+.adv-head h3::after{content:"";display:block;width:72px;height:6px;margin-top:10px;border-radius:3px;background:var(--red)}
+.adv-head p{margin:0;max-width:44ch;font-size:15px;color:#DCE7F6}
+.adv-grid{display:flex;flex-wrap:wrap;gap:14px}
+.adv-lg{flex:3 1 420px}
+.adv-col{flex:2 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.adv{min-width:0;padding:20px 22px;background:var(--cream);border-radius:16px;border-top:6px solid var(--red);color:var(--ink);font-size:14.5px;line-height:1.55}
+.adv b{display:block;font-family:var(--f-head);font-weight:800;font-size:30px;line-height:1.05;color:var(--red)}
+.adv p{margin:6px 0 0}
+.adv .adv-tag{margin:0 0 6px;display:inline-block;padding:3px 10px;border-radius:999px;background:var(--navy);color:var(--cream);font-size:12px;font-weight:700}
+.adv .adv-role{margin-top:6px;font-weight:600;color:var(--navy)}
+.adv .adv-k{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red-dk)}
+.adv ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.adv li{position:relative;padding-left:18px}
+.adv li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--red)}
 .soc{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;background:var(--navy);color:var(--cream);border-radius:12px;text-decoration:none;font-weight:600}
 .soc:hover{color:var(--cream)}
 
@@ -298,6 +333,11 @@ footer{max-width:1312px;margin:0 auto;padding:40px max(20px,env(safe-area-inset-
   .hero h1{font-size:40px;margin-top:22px}
   .hero .cta{flex-direction:column}
   .hero .cta .btn{width:100%}
+  .btn-hero{min-height:80px;padding:16px 16px 14px;font-size:27px}
+  .hero-play{padding:20px 16px;border-radius:20px}
+  .hp-t,.hp-d{display:none}
+  .hero-grid{gap:22px}
+  .hero-play .cta{margin-top:14px}
   .h-sec{font-size:42px}
   .lead{font-size:15.5px}
   .game{border-radius:18px}

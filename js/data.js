@@ -41,6 +41,8 @@ const HOT=[
 /* ----- MINIGAME ----- */
 const SYMS=[{id:'xaonhang',label:'Dễ xao nhãng'},{id:'hayquen',label:'Hay quên'},{id:'batdau',label:'Khó bắt đầu công việc'},{id:'duytri',label:'Khó duy trì công việc'},{id:'chuyenviec',label:'Dễ chuyển việc'},{id:'bonchon',label:'Bồn chồn'},{id:'choluot',label:'Khó chờ đến lượt'},{id:'thoigian',label:'Khó quản lý thời gian'}];
 const FOLDERS=['FOCUS','TASK','TIME','EMOTION'];
+/* dòng mô tả nhỏ, in nghiêng dưới tên từng thư mục ở màn 2 */
+const FOLDER_SUB={FOCUS:'ảnh hưởng tới sự tập trung',TASK:'ảnh hưởng đến hoàn thành nhiệm vụ',TIME:'ảnh hưởng tới quản lý thời gian',EMOTION:'ảnh hưởng đến cảm xúc'};
 const STK=[{id:'gd',label:'Gia đình',bg:'#F6C6BF'},{id:'xh',label:'Xã hội',bg:'#B9D2F0'},{id:'ht',label:'Học tập / Công việc',bg:'#F5DC85'},{id:'cuthe',label:'Tình huống cụ thể',bg:'#CFE6D4'}];
 const ENV=['gd','xh','ht','cuthe'];
 const DUR=[{id:'moi',label:'Mới xuất hiện'},{id:'thinhthoang',label:'Thỉnh thoảng'},{id:'khongnho',label:'Không nhớ rõ'},{id:'tren6',label:'Trên 6 tháng'}];
@@ -48,8 +50,8 @@ const IMPACT=['Học tập','Công việc','Mối quan hệ','Sinh hoạt hằng
 const LEVELS=[{id:'it',label:'Không đáng kể'},{id:'vua',label:'Có, nhưng mình vẫn xoay xở được'},{id:'ro',label:'Rõ rệt, cản trở nhiều việc'}];
 const ROAD=[
   {t:'Tab nào đang mở?',d:'Gỡ thẻ khỏi tường',doL:'Gỡ khỏi tường những tấm thẻ có trải nghiệm bạn từng gặp, rồi bỏ vào folder của bạn.',learn:'Ai cũng có lúc xao nhãng, hay quên hay trì hoãn. Nhận ra một biểu hiện mới chỉ là điểm bắt đầu.'},
-  {t:'Thuộc về đâu?',d:'Xếp vào 4 thư mục',doL:'Xếp từng thẻ vào FOCUS, TASK, TIME hoặc EMOTION theo cảm nhận của bạn.',learn:'Những khó khăn hay gặp xoay quanh sự chú ý, công việc, thời gian và cảm xúc.'},
-  {t:'Xuất hiện ở đâu?',d:'Dán sticker bối cảnh',doL:'Dán sticker lên thẻ: gia đình, xã hội, học tập / công việc, tình huống cụ thể.',learn:'Theo ICD-11, biểu hiện ADHD cần xuất hiện ở nhiều bối cảnh, không chỉ một nơi.'},
+  {t:'Thuộc về đâu?',d:'Xếp vào 4 thư mục',doL:'Xếp từng thẻ vào FOCUS (sự tập trung), TASK (hoàn thành nhiệm vụ), TIME (quản lý thời gian) hoặc EMOTION (cảm xúc) theo cảm nhận của bạn.',learn:'Những khó khăn hay gặp xoay quanh sự chú ý, công việc, thời gian và cảm xúc.'},
+  {t:'Xuất hiện ở đâu?',d:'Dán nhãn bối cảnh',doL:'Dán nhãn dán bối cảnh lên thẻ: gia đình, xã hội, học tập / công việc, tình huống cụ thể.',learn:'Theo ICD-11, biểu hiện ADHD cần xuất hiện ở nhiều bối cảnh, không chỉ một nơi.'},
   {t:'Mở bao lâu?',d:'Đặt lên đồng hồ',doL:'Đặt từng thẻ lên chiếc đồng hồ đúng với thời gian bạn gặp nó.',learn:'Biểu hiện cần dai dẳng, kéo dài từ 6 tháng trở lên, chứ không chỉ một mùa thi.'},
   {t:'Ảnh hưởng đến đâu?',d:'Chọn nơi bị ảnh hưởng',doL:'Kéo thẻ vào phần cuộc sống bị ảnh hưởng nhiều nhất và chọn mức độ.',learn:'Biểu hiện chỉ có ý nghĩa khi gây ảnh hưởng rõ rệt đến học tập, công việc hay các mối quan hệ.'},
   {t:'Mở khóa!',d:'Nhận thông điệp',doL:'Xem lại hành trình của những tấm thẻ và nhận hướng đi tiếp phù hợp.',learn:'Đừng vội tự gắn nhãn. Hãy nhìn vào bối cảnh, thời gian và mức độ ảnh hưởng để hiểu đúng hơn.'}
@@ -102,5 +104,5 @@ const NEWS=[
 ];
 const NF=[{id:'all',label:'Tất cả'},{id:'101',label:'ADHD 101'},{id:'myth',label:'Giải mã hiểu lầm'},{id:'help',label:'Tìm hỗ trợ'}];
 
-R.data={NOTES,HOT,SYMS,FOLDERS,STK,ENV,DUR,IMPACT,LEVELS,ROAD,ICONS,GB,BRAIN,TYPES,MYTHS,PREP,NEWS,NF};
+R.data={NOTES,HOT,SYMS,FOLDERS,FOLDER_SUB,STK,ENV,DUR,IMPACT,LEVELS,ROAD,ICONS,GB,BRAIN,TYPES,MYTHS,PREP,NEWS,NF};
 })(window.RESET);

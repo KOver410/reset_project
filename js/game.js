@@ -2,7 +2,7 @@
 (function(R){
 "use strict";
 const {S,save,$,esc,names,RED}=R;
-const {SYMS,FOLDERS,STK,ENV,DUR,IMPACT,LEVELS,ROAD,ICONS}=R.data;
+const {SYMS,FOLDERS,FOLDER_SUB,STK,ENV,DUR,IMPACT,LEVELS,ROAD,ICONS}=R.data;
 
 /* ----- hằng số giao diện ----- */
 const ROT=[-2.5,1.8,-1.2,2.4,-2,1.4,2.2,-1.6];
@@ -177,7 +177,7 @@ function zoneStep(d){
   const assign=zs===2?S.folder:zs===4?S.dur:S.imp;
   const pool=zs===2?d.picked:zs===4?d.afterCtx:d.afterDur;
   const prefix=zs===2?'folder':zs===4?'clock':'impact';
-  const ZDEF=zs===2?FOLDERS.map(f=>({v:f,label:f})):zs===4?DUR.map(x=>({v:x.id,label:x.label,sub:x.id==='tren6'?'đi tiếp':'vào hòm thư'})):IMPACT.map(x=>({v:x,label:x}));
+  const ZDEF=zs===2?FOLDERS.map(f=>({v:f,label:f,desc:FOLDER_SUB[f]})):zs===4?DUR.map(x=>({v:x.id,label:x.label,sub:x.id==='tren6'?'đi tiếp':'vào hòm thư'})):IMPACT.map(x=>({v:x,label:x}));
   const canPlace=!!(S.sel&&S.sel.kind==='note');
   const T={2:['Tab này thuộc về đâu?','Kéo từng thẻ từ folder của bạn vào thư mục phù hợp nhất theo cảm nhận. Không có đáp án đúng hay sai.','Kéo thả thẻ vào thư mục, hoặc bấm thẻ rồi bấm tên thư mục.','Folder của bạn','Đã xếp hết thẻ vào thư mục.'],
     4:['Tab này đã mở bao lâu?','Đặt từng thẻ vào chiếc đồng hồ đúng với khoảng thời gian bạn có “dấu hiệu” đó. Chỉ thẻ trên 6 tháng đi tiếp.','Kéo thả thẻ vào đồng hồ, hoặc bấm thẻ rồi bấm tên đồng hồ.','Folder của bạn','Đã đặt hết thẻ vào đồng hồ.'],
@@ -186,7 +186,7 @@ function zoneStep(d){
   const trayCan=canPlace&&assign[S.sel.id];
   const zones=ZDEF.map(z=>{
     const zone=prefix+':'+z.v, inZ=pool.filter(x=>assign[x.id]===z.v), clock=prefix==='clock';
-    return `<div class="zone" data-zone="${esc(zone)}"><button type="button" class="z-tab ${prefix}${canPlace?' can':''}${clock?' clock':''}" data-act="place" data-v="${esc(zone)}" ${canPlace?'':'disabled'} aria-label="Đặt thẻ đang cầm vào ${esc(z.label)}"><span>${esc(z.label)}</span><span class="mono" style="font-size:12px">${inZ.length||''}</span></button>`+
+    return `<div class="zone" data-zone="${esc(zone)}"><button type="button" class="z-tab ${prefix}${canPlace?' can':''}${clock?' clock':''}" data-act="place" data-v="${esc(zone)}" ${canPlace?'':'disabled'} aria-label="Đặt thẻ đang cầm vào ${esc(z.label)}"><span>${esc(z.label)}${z.desc?`<i class="z-sub">${esc(z.desc)}</i>`:''}</span><span class="mono" style="font-size:12px">${inZ.length||''}</span></button>`+
       `<div class="z-body ring-note${clock?' clock':''}">`+
       (clock?`<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="#24307A" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-width="3.5"></circle><path d="M32 7v4M32 53v4M7 32h4M53 32h4M14.3 14.3l2.8 2.8M46.9 46.9l2.8 2.8M14.3 49.7l2.8-2.8M46.9 17.1l2.8-2.8" stroke-width="2.5"></path><path d="M32 32V15M32 32l11 7" stroke-width="3.5"></path></svg><span class="mono" style="font-size:11px;font-weight:700;color:${z.v==='tren6'?RED:'#3A447F'}">${z.sub}</span></div>`:'')+
       inZ.map(x=>note(x,'row')).join('')+(inZ.length?'':'<span class="z-empty">Thả thẻ vào đây</span>')+`</div></div>`;
@@ -216,11 +216,11 @@ function step3(d){
     if(c.khongnho) tags+=`<span class="n-tag" style="background:#fff;border-style:dashed;border-color:#3A447F;transform:rotate(-3deg)">Không nhớ rõ</span>`;
     return note(x,'big',{zone:'note:'+x.id,ring:'ring-sticker',tags,stamp:st==='pass'?'ĐI TIẾP':st==='drop'?'HÒM THƯ':'',stampDrop:st==='drop'});
   }).join('');
-  let h=`<div class="unlock"><h3 class="g-title">Tab này xuất hiện ở đâu?</h3><p class="g-intro" style="margin-bottom:16px;max-width:72ch">Dán sticker bối cảnh lên từng thẻ: kéo sticker thả lên thẻ, hoặc bấm sticker rồi bấm thẻ. Thẻ có từ 2 sticker môi trường đi tiếp. Không nhớ rõ thì kéo thẻ vào hòm thư.</p>`+
+  let h=`<div class="unlock"><h3 class="g-title">Tab này xuất hiện ở đâu?</h3><p class="g-intro" style="margin-bottom:6px;max-width:72ch">Dưới đây có 4 bối cảnh (gọi là nhãn dán) cụ thể trong cuộc sống hằng ngày của mỗi người. Những biểu hiện bạn đã chọn xuất hiện ở trong những bối cảnh nào, hãy kéo thả nhãn dán đó lên từng biểu hiện nhé. <strong>Một biểu hiện có từ 2 nhãn dán trở lên sẽ đi tiếp.</strong></p><p class="mono" style="margin:0 0 16px;font-size:12.5px;color:var(--muted)">Mẹo: có thể bấm nhãn dán rồi bấm vào thẻ. Không nhớ rõ thì kéo thẻ vào hòm thư.</p>`+
     `<div class="stkbar"><div style="display:flex;gap:10px;align-items:stretch"><div style="flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:8px 6px;align-content:flex-start">${stickers}</div>`+
     `<div class="trash ring-note" data-zone="trash"><button type="button" data-act="place" data-v="trash" ${selNote?'':'disabled'} aria-label="Bỏ thẻ đang chọn vào hòm thư">${TRASH_IC}<span style="font-size:11.5px;font-weight:700;line-height:1.2;text-align:center">Hòm thư</span></button></div></div>`+
-    (selNote?`<div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>Đang cầm: <strong>${esc(selNote.label)}</strong></span><button type="button" class="small-btn" data-act="peel" style="border-color:var(--navy);color:var(--navy)">Bóc hết sticker</button></div>`:'')+
-    (selStk?`<p style="margin:10px 0 0;font-size:13px;color:var(--red-dk);font-weight:600">Bấm vào thẻ để dán sticker “${selStk.label}”</p>`:'')+
+    (selNote?`<div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>Đang cầm: <strong>${esc(selNote.label)}</strong></span><button type="button" class="small-btn" data-act="peel" style="border-color:var(--navy);color:var(--navy)">Bóc hết nhãn dán</button></div>`:'')+
+    (selStk?`<p style="margin:10px 0 0;font-size:13px;color:var(--red-dk);font-weight:600">Bấm vào thẻ để dán nhãn “${selStk.label}”</p>`:'')+
     `</div><div class="notes3">${notes}</div>`;
   if(d.ctxDropped.length) h+=mailbox(d.ctxDropped,'Một biểu hiện chỉ xuất hiện ở một bối cảnh chưa đủ để xem là dấu hiệu ADHD. Theo ICD-11 của WHO, biểu hiện ADHD cần lan tỏa qua nhiều tình huống.','WHO (2024), ICD-11 CDDR, mục 6A05.');
   return h+`</div>`;
@@ -250,7 +250,7 @@ function nextInfo(d){
   const s=S;let ok=false,hint='',label='';
   if(s.step===1){ok=d.picked.length>0;hint=ok?'Folder đang có '+d.picked.length+' thẻ':'Gỡ ít nhất một thẻ khỏi tường';label='Mở khóa thử thách 2'}
   if(s.step===2){const left=d.picked.filter(x=>!s.folder[x.id]).length;ok=left===0;hint=ok?'Đã xếp xong':'Còn '+left+' thẻ trong folder';label='Mở khóa thử thách 3'}
-  if(s.step===3){const left=d.picked.filter(x=>!d.ctxAny(x.id)).length;ok=left===0;hint=ok?(d.afterCtx.length?d.afterCtx.length+' thẻ đi tiếp':'Không còn thẻ nào đi tiếp'):'Còn '+left+' thẻ chưa có sticker';label=d.afterCtx.length||!ok?'Mở khóa thử thách 4':'Xem kết quả'}
+  if(s.step===3){const left=d.picked.filter(x=>!d.ctxAny(x.id)).length;ok=left===0;hint=ok?(d.afterCtx.length?d.afterCtx.length+' thẻ đi tiếp':'Không còn thẻ nào đi tiếp'):'Còn '+left+' thẻ chưa có nhãn dán';label=d.afterCtx.length||!ok?'Mở khóa thử thách 4':'Xem kết quả'}
   if(s.step===4){const left=d.afterCtx.filter(x=>!s.dur[x.id]).length;ok=left===0;hint=ok?(d.afterDur.length?d.afterDur.length+' thẻ đi tiếp':'Không còn thẻ nào đi tiếp'):'Còn '+left+' thẻ chưa đặt vào đồng hồ';label=d.afterDur.length||!ok?'Mở khóa thử thách 5':'Xem kết quả'}
   if(s.step===5){const left=d.afterDur.filter(x=>!s.imp[x.id]).length;ok=left===0&&!!s.level;hint=left?'Còn '+left+' thẻ chưa đặt':!s.level?'Chọn mức độ ảnh hưởng':'Sẵn sàng mở khóa';label='Xem kết quả hành trình'}
   return {ok,hint,label};

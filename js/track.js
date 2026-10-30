@@ -45,10 +45,10 @@ const src=keep('sessionStorage','reset-visit-src',()=>{
 const device=()=>matchMedia('(max-width: 720px)').matches?'Điện thoại':matchMedia('(pointer: coarse)').matches?'Máy tính bảng':'Máy tính';
 
 /* ---------- thời gian xem từng phần ---------- */
-const AREA={top:'Trang đầu',minigame:'Minigame'};
+const AREA={top:'Trang đầu',minigame:'Minigame',mxh:'Mạng xã hội nói gì'};
 GB.forEach(t=>{AREA['refocus:'+t.id]='RE:FOCUS – '+t.label});
 AREA.renews='RE:NEWS';AREA.about='Về RE:SET';
-const SECS=['top','minigame','refocus','renews','about'];
+const SECS=['top','minigame','mxh','refocus','renews','about'];
 let sec={};try{sec=JSON.parse(sessionStorage.getItem('reset-visit-sec')||'{}')}catch(e){}
 let cur=null, last=performance.now(), lastInput=Date.now(), lastSig='';
 
