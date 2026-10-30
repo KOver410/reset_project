@@ -31,7 +31,7 @@ Mở `js/config.js`:
 
 | Mục | Ý nghĩa |
 |---|---|
-| `facebookUrl` | Link fanpage Facebook của RE:SET |
+| `facebookUrl` | Đã điền sẵn `facebook.com/reset.adhd.project` |
 | `tiktokUrl` | Đã điền sẵn `@reset.adhd.project` |
 | `dataLibraryUrl` | Link "Kho dữ liệu RE:FOCUS" (Drive/Notion) — cũng dùng cho QR in trên guidebook |
 | `gaId` | Mã Google Analytics 4 dạng `G-XXXXXXXXXX` (mục 4B) |

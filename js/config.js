@@ -1,6 +1,6 @@
 /* ===== Cấu hình: sửa các dòng này trước khi deploy ===== */
 const CONFIG = {
-  facebookUrl: "",                 // vd: "https://www.facebook.com/ten-trang-reset"
+  facebookUrl: "https://www.facebook.com/reset.adhd.project",
   tiktokUrl: "https://www.tiktok.com/@reset.adhd.project",
   dataLibraryUrl: "",              // link "Kho dữ liệu RE:FOCUS" (Google Drive, Notion...)
   gaId: "G-0YF56YDQY4",                      // Google Analytics 4, vd: "G-XXXXXXXXXX" (README mục 4)
