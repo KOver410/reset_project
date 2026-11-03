@@ -93,7 +93,7 @@ function update(){
 
   /* mục đang xem: section cuối cùng có đỉnh đã qua 35% màn hình */
   const line=window.innerHeight*.35;let cur=null;
-  sections.forEach(s=>{if(s&&s.getBoundingClientRect().top<=line)cur=s.id});
+  sections.forEach(s=>{if(s&&s.offsetParent&&s.getBoundingClientRect().top<=line)cur=s.id});
   if(y>=max-2)cur='about';
   if(cur!==active){
     active=cur;

@@ -14,6 +14,8 @@ button,textarea{font-family:inherit}
 button{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 img{max-width:100%}
+/* CONFIG.hideSections: ẩn phần trên trang và mọi link trỏ tới nó */
+.hide-refocus #refocus,.hide-refocus a[href="#refocus"],.hide-renews #renews,.hide-renews a[href="#renews"]{display:none!important}
 .paper{background-color:var(--cream);background-image:radial-gradient(rgba(36,48,122,.07) 1px,transparent 1.3px),radial-gradient(rgba(193,39,45,.05) 1px,transparent 1.3px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
 .lift{transition:transform .15s ease,background-color .15s ease,color .15s ease,box-shadow .15s ease}
 .lift:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 3px 0 var(--navy)}
@@ -302,6 +304,10 @@ textarea{width:100%;padding:12px 14px;border:2px solid var(--navy);border-radius
 .adv-lg{flex:3 1 420px}
 .adv-col{flex:2 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px}
 .adv{min-width:0;padding:20px 22px;background:var(--cream);border-radius:16px;border-top:6px solid var(--red);color:var(--ink);font-size:14.5px;line-height:1.55}
+.adv-top{display:flex;align-items:center;gap:18px}
+.adv-top>div{flex:1;min-width:0}
+.adv-photo{flex:none;width:136px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:3px solid var(--navy);box-shadow:0 5px 0 var(--red);background:#fff}
+@media (max-width:480px){.adv-top{flex-direction:column;align-items:flex-start;gap:16px}.adv-photo{width:128px}}
 .adv b{display:block;font-family:var(--f-head);font-weight:800;font-size:30px;line-height:1.05;color:var(--red)}
 .adv p{margin:6px 0 0}
 .adv .adv-tag{margin:0 0 6px;display:inline-block;padding:3px 10px;border-radius:999px;background:var(--navy);color:var(--cream);font-size:12px;font-weight:700}

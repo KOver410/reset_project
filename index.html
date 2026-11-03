@@ -18,7 +18,7 @@
 <script src="js/config.js"></script>
 <script>
 /* bật lớp .motion sớm để phần tử chờ reveal không bị "nháy"; nếu JS lỗi thì tự gỡ sau 2.5s */
-(function(d){var force=typeof CONFIG!=="undefined"&&CONFIG.motion==="always";if(force)d.classList.add("force-motion");if(force||!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion");setTimeout(function(){if(!(window.RESET&&RESET.fx))d.classList.remove("motion")},2500)}})(document.documentElement);
+(function(d){if(typeof CONFIG!=="undefined")(CONFIG.hideSections||[]).forEach(function(id){d.classList.add("hide-"+id)});var force=typeof CONFIG!=="undefined"&&CONFIG.motion==="always";if(force)d.classList.add("force-motion");if(force||!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion");setTimeout(function(){if(!(window.RESET&&RESET.fx))d.classList.remove("motion")},2500)}})(document.documentElement);
 </script>
 </head>
 <body>
@@ -186,9 +186,14 @@
     </div>
     <div class="adv-grid">
       <article class="adv adv-lg">
-        <p class="adv-tag">Cố vấn chuyên môn · Diễn giả</p>
-        <b>ThS. Vũ Anh Quân (MSW)</b>
-        <p class="adv-role">Diễn giả tại Intellect Vietnam, Nhà tham vấn tâm lý hoạt động độc lập (@quantamly.com).</p>
+        <div class="adv-top">
+          <img class="adv-photo" src="assets/ths-quan.jpg" alt="Chân dung ThS. Vũ Anh Quân" width="600" height="750" loading="lazy" decoding="async">
+          <div>
+            <p class="adv-tag">Cố vấn chuyên môn · Diễn giả</p>
+            <b>ThS. Vũ Anh Quân (MSW)</b>
+            <p class="adv-role">Diễn giả tại Intellect Vietnam, Nhà tham vấn tâm lý hoạt động độc lập (@quantamly.com).</p>
+          </div>
+        </div>
         <p class="adv-k">Chuyên môn</p>
         <p>Thạc sĩ Công tác Xã hội Lâm sàng, chuyên sâu về trẻ vị thành niên, người trưởng thành và các cặp đôi.</p>
         <p class="adv-k">Kinh nghiệm</p>
