@@ -22,6 +22,7 @@ document.addEventListener('click',e=>{
     case 'road': if(S.road!==+v){S.road=+v;G.render()} break;
     case 'start': G.begin(); break;
     case 'unreg': S.reg=false;G.render(); break;
+    case 'flip': {const c=a.closest('.adv-flip'),o=c.classList.toggle('open');c.querySelector('.flip-face').setAttribute('aria-expanded',o);(o?c.querySelector('.flip-back'):c.querySelector('.flip-face')).focus({preventScroll:true})} break;
     case 'goto': S.step=+v;S.sel=null;G.render(); break;
     case 'next': G.next(); break;
     case 'back': G.back(); break;

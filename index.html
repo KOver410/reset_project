@@ -185,15 +185,21 @@
       <p>Những chuyên gia đồng hành, góp ý chuyên môn cho nội dung của RE:SET.</p>
     </div>
     <div class="adv-grid">
-      <article class="adv adv-lg">
-        <div class="adv-top">
-          <img class="adv-photo" src="assets/ths-quan.jpg" alt="Chân dung ThS. Vũ Anh Quân" width="600" height="750" loading="lazy" decoding="async">
-          <div>
-            <p class="adv-tag">Cố vấn chuyên môn · Diễn giả</p>
+      <!-- mặt trước: ảnh + tên; rê chuột / chạm / Tab để hiện phần giới thiệu (data-act="flip" trong main.js) -->
+      <article class="adv adv-lg adv-flip">
+        <button type="button" class="flip-face" data-act="flip" aria-expanded="false" aria-controls="bio-quan">
+          <span class="flip-text">
+            <span class="adv-tag">Cố vấn chuyên môn · Diễn giả</span>
             <b>ThS. Vũ Anh Quân (MSW)</b>
-            <p class="adv-role">Diễn giả tại Intellect Vietnam, Nhà tham vấn tâm lý hoạt động độc lập (@quantamly.com).</p>
-          </div>
-        </div>
+            <span class="adv-role">Diễn giả tại Intellect Vietnam, Nhà tham vấn tâm lý hoạt động độc lập (@quantamly.com).</span>
+            <span class="flip-hint"><span class="on-hover">Di chuột để xem giới thiệu</span><span class="on-touch">Chạm để xem giới thiệu</span> →</span>
+          </span>
+          <img class="flip-photo" src="assets/ths-quan.webp" alt="Chân dung ThS. Vũ Anh Quân" width="720" height="968" loading="lazy" decoding="async">
+        </button>
+        <div class="flip-back" id="bio-quan" tabindex="-1">
+        <p class="adv-tag">Cố vấn chuyên môn · Diễn giả</p>
+        <b>ThS. Vũ Anh Quân (MSW)</b>
+        <p class="adv-role">Diễn giả tại Intellect Vietnam, Nhà tham vấn tâm lý hoạt động độc lập (@quantamly.com).</p>
         <p class="adv-k">Chuyên môn</p>
         <p>Thạc sĩ Công tác Xã hội Lâm sàng, chuyên sâu về trẻ vị thành niên, người trưởng thành và các cặp đôi.</p>
         <p class="adv-k">Kinh nghiệm</p>
@@ -203,6 +209,8 @@
           <li>Chuyên gia tư vấn cho các tổ chức phi chính phủ (NGO), chuyên gia đào tạo doanh nghiệp về Sơ cứu Sức khoẻ Tâm thần thuộc MHFA International.</li>
           <li>Giảng viên khách mời của Trường Y – ĐH VinUni, khoa Công tác Xã hội – ĐH Y tế Công cộng; thành viên Hội Tâm lý Trị liệu Việt Nam (VnPA).</li>
         </ul>
+        <button type="button" class="flip-close" data-act="flip">← Xem ảnh</button>
+        </div>
       </article>
       <div class="adv-col">
         <article class="adv">
