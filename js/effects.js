@@ -70,7 +70,7 @@ const header=$('header.top');
 const bar=$('#scroll-progress');
 const toTop=$('#to-top');
 const ring=toTop&&toTop.querySelector('.ring-fg');
-const sections=['minigame','refocus','renews','about'].map(id=>document.getElementById(id));
+const sections=['minigame','hanhtrinh','refocus','renews','about'].map(id=>document.getElementById(id));
 const navLinks=[...document.querySelectorAll('nav.main a, nav.mob a')];
 const ink=$('#nav-ink');
 const par=[...document.querySelectorAll('[data-parallax]')];

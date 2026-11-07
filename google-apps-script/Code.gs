@@ -13,7 +13,7 @@ const SHEETS = {
     dates: ['Bắt đầu'],
     extra: /^RE:FOCUS – .{1,60} \(giây\)$/,   // tab con RE:FOCUS mới được tự thêm cột
     cols: ['Cập nhật lúc', 'Mã lượt truy cập', 'Mã người xem', 'Lần truy cập thứ', 'Bắt đầu', 'Thiết bị', 'Nguồn truy cập',
-      'Số phần đã xem', 'Tổng thời gian (giây)', 'Trang đầu (giây)', 'Minigame (giây)', 'Mạng xã hội nói gì (giây)',
+      'Số phần đã xem', 'Tổng thời gian (giây)', 'Trang đầu (giây)', 'Minigame (giây)', 'Mạng xã hội nói gì (giây)', 'Hành trình (giây)',
       'RE:FOCUS – Tổng quan (giây)', 'RE:FOCUS – Phân loại (giây)', 'RE:FOCUS – Hiểu lầm & thực tế (giây)',
       'RE:FOCUS – Tìm hỗ trợ (giây)', 'RE:FOCUS – Nguồn tham khảo (giây)', 'RE:NEWS (giây)', 'Về RE:SET (giây)'],
   },
