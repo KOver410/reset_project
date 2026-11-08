@@ -47,6 +47,7 @@ function nestedCanScroll(el,dy){
 
 function onWheel(e){
   if(!enabled()||e.ctrlKey||e.defaultPrevented)return;
+  if(document.querySelector('dialog[open]'))return;   /* popup đang mở: để trình duyệt tự cuộn trong popup */
   if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
   let dy=e.deltaY;
   if(e.deltaMode===1)dy*=40; else if(e.deltaMode===2)dy*=window.innerHeight;

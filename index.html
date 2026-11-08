@@ -137,95 +137,101 @@
   </div>
 </section>
 
-<!-- HÀNH TRÌNH: dòng thời gian theo bài blog booth offline 7–8/10/2026 (ảnh trong assets/hanh-trinh/; đường nối tô dần do js/journey.js) -->
+<!-- HÀNH TRÌNH: 3 chặng RE:THINK → RE:ACT → RE:FOCUS trên con đường chữ S (vẽ + tô theo cuộn bởi js/journey.js; ảnh trong assets/hanh-trinh/) -->
 <section id="hanhtrinh" class="card paper" data-reveal="section">
   <div class="sec-head" data-reveal-stagger="120">
     <div>
-      <h2 class="h-sec">Hành trình của RE:SET</h2>
-      <p class="lead">Từ một câu hỏi về ADHD đến không gian trải nghiệm cho gần 150 sinh viên Trường Đại học FPT cơ sở Hà Nội.</p>
+      <h2 class="h-sec">Lộ trình <span style="color:var(--red)">RE:SET</span></h2>
+      <p class="lead">Ba chặng nối tiếp nhau: trải nghiệm tại booth, đối thoại cùng chuyên gia và triển lãm bước vào thế giới ADHD.</p>
     </div>
-    <p class="sec-note">Cuộn để đi qua từng mốc ↓</p>
+    <p class="sec-note">Cuộn để đi theo con đường ↓</p>
   </div>
 
-  <div class="tl">
-    <div class="tl-line" aria-hidden="true"><span class="tl-fill"></span></div>
-    <ol class="tl-list">
+  <div class="rd">
+    <svg class="rd-road" aria-hidden="true" focusable="false"><path class="rd-base"/><path class="rd-dash"/><path class="rd-fill"/></svg>
 
-      <li class="tl-item">
-        <span class="tl-dot" aria-hidden="true">01</span>
-        <div class="tl-card" data-reveal>
-          <p class="tl-when">Khởi đầu</p>
-          <h3>Biết đến ADHD chưa phải là hiểu đúng</h3>
-          <p>ADHD không chỉ là câu chuyện về sự mất tập trung, hiếu động hay những lần đãng trí. Đằng sau những biểu hiện tưởng chừng quen thuộc ấy là nhiều cơ chế tâm lý và thần kinh mà không phải ai cũng thực sự hiểu rõ.</p>
-        </div>
-        <div class="tl-side" data-reveal="scale">
-          <p class="tl-big">Mất tập trung<br>≠ <span>ADHD</span></p>
-        </div>
-      </li>
+    <!-- CHẶNG 1 · RE:THINK -->
+    <article class="rd-stage" aria-labelledby="rd-t1">
+      <div class="rd-visual" data-reveal="scale">
+        <span class="rd-num" aria-hidden="true">1</span>
+        <figure class="rd-photo"><img src="assets/hanh-trinh/booth-trai-nghiem.jpg" alt="Sinh viên tham gia booth trải nghiệm RE:SET tại sảnh BETA" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Sảnh BETA · ~150 SV</figcaption></figure>
+      </div>
+      <div class="rd-card" data-reveal>
+        <p class="rd-status rd-done"><span aria-hidden="true">✓</span> Chặng 1 · Đã hoàn thành</p>
+        <h3 id="rd-t1">RE:THINK <small>Trải nghiệm &amp; nhận diện</small></h3>
+        <ul class="rd-meta"><li>📅 07–08/10/2026</li><li>📍 Sảnh BETA · Trường Đại học FPT cơ sở Hà Nội</li></ul>
+        <p>Không gian trải nghiệm tương tác trực tiếp với gần <b>150 sinh viên</b>. Qua các minigame mô phỏng tình huống học tập và sinh hoạt hằng ngày, các bạn nhận diện những khó khăn về <i>sự chú ý, khả năng tổ chức công việc và kiểm soát hành vi</i> dưới lăng kính khoa học.</p>
+        <div class="rd-actions"><button type="button" class="btn btn-navy lift" data-dialog="rd-blog">Đọc bài blog recap</button></div>
+      </div>
+    </article>
 
-      <li class="tl-item tl-r">
-        <span class="tl-dot" aria-hidden="true">02</span>
-        <div class="tl-card" data-reveal>
-          <p class="tl-when">7–8/10/2026 · Sảnh BETA</p>
-          <h3>Booth trải nghiệm RE:SET mở cửa</h3>
-          <p>Với mong muốn đưa kiến thức khoa học về ADHD đến gần hơn với sinh viên, RE:SET tổ chức hoạt động truyền thông offline tại sảnh BETA. Booth trải nghiệm trở thành không gian để các bạn dừng lại, khám phá và nhìn nhận ADHD dưới một góc độ khoa học hơn.</p>
-          <ul class="tl-chips"><li><b>~150</b> sinh viên</li><li><b>2</b> ngày</li><li>Trường Đại học FPT Hà Nội</li></ul>
+    <!-- CHẶNG 2 · RE:ACT -->
+    <article class="rd-stage rd-flip" aria-labelledby="rd-t2">
+      <div class="rd-visual" data-reveal="scale">
+        <span class="rd-num" aria-hidden="true">2</span>
+        <button type="button" class="rd-photo rd-poster" data-dialog="rd-poster" aria-label="Xem poster talkshow RE:ACT cỡ lớn"><img src="assets/hanh-trinh/talkshow-react.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"><span class="rd-cap">Talkshow · 11/11</span></button>
+      </div>
+      <div class="rd-card rd-card-next" data-reveal>
+        <p class="rd-status rd-soon"><span aria-hidden="true">●</span> Chặng 2 · Điểm hẹn tiếp theo</p>
+        <h3 id="rd-t2">RE:ACT <small>Talkshow</small></h3>
+        <p class="rd-sub">“Hiểu sâu để nhìn đúng về ADHD”</p>
+        <ul class="rd-meta"><li>📅 Thứ Tư, 11/11/2026 · 14h00–16h00</li><li>📍 Hội trường tầng 5 Gamma · Trường Đại học FPT cơ sở Hà Nội</li><li>💻 Tham gia online qua Google Meet · mã <b>ZMH-BUES-QAS</b></li></ul>
+        <div class="rd-people">
+          <span><small>Diễn giả</small><b>ThS. Vũ Anh Quân</b>Thạc sĩ Công tác Xã hội Lâm sàng</span>
+          <span><small>MC</small><b>Ngọc Lan</b></span>
         </div>
-        <figure class="tl-side tl-photo" data-reveal="scale"><img src="assets/hanh-trinh/booth-toan-canh.jpg" alt="Toàn cảnh booth RE:SET với các tấm bảng: Tab nào đang mở, Gây nhiễu ở đâu, Mở trong bao lâu, Trải nghiệm của bạn" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Mỗi tấm bảng là một chặng của trải nghiệm</figcaption></figure>
-      </li>
+        <div class="rd-actions"><button type="button" class="btn btn-navy lift" data-dialog="rd-poster">Xem poster &amp; mã QR đăng ký</button></div>
+      </div>
+    </article>
 
-      <li class="tl-item">
-        <span class="tl-dot" aria-hidden="true">03</span>
-        <div class="tl-card" data-reveal>
-          <p class="tl-when">Tại booth</p>
-          <h3>Từ những trải nghiệm quen thuộc đến góc nhìn mới</h3>
-          <p>Thay vì truyền tải kiến thức một chiều, RE:SET chọn tương tác trực tiếp qua các hoạt động trải nghiệm và minigame. Các bạn thử sức với những thử thách mô phỏng tình huống thường gặp trong học tập, công việc và sinh hoạt hằng ngày, từ đó nhận diện những khó khăn liên quan đến sự chú ý, khả năng tổ chức công việc và kiểm soát hành vi.</p>
-        </div>
-        <figure class="tl-side tl-photo" data-reveal="scale"><img src="assets/hanh-trinh/booth-trai-nghiem.jpg" alt="Sinh viên đứng trước các tấm bảng của booth RE:SET, đọc và chơi minigame" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Sinh viên thử sức với các thử thách tại booth</figcaption></figure>
-      </li>
-
-      <li class="tl-item tl-wide">
-        <span class="tl-dot" aria-hidden="true">04</span>
-        <blockquote class="tl-quote" data-reveal>
-          <p class="tl-when">Những cuộc trò chuyện</p>
-          <p class="tl-q">Liệu mất tập trung có đồng nghĩa với ADHD? Một người thường xuyên trì hoãn có chắc chắn mắc ADHD? Và chúng ta đã thực sự hiểu đúng về hội chứng này?</p>
-        </blockquote>
-      </li>
-
-      <li class="tl-item tl-r">
-        <span class="tl-dot" aria-hidden="true">05</span>
-        <div class="tl-card" data-reveal>
-          <p class="tl-when">Lắng nghe</p>
-          <h3>Lắng nghe để thấu hiểu, thay vì vội vàng gắn nhãn</h3>
-          <p>Booth là không gian cởi mở để mọi người chia sẻ trải nghiệm cá nhân và cùng nhìn lại những định kiến phổ biến. Bởi đôi khi, quên việc, khó chờ đợi hay không thể ngồi yên lại dễ bị quy kết là thiếu trách nhiệm, lười biếng hoặc không có kỷ luật.</p>
-          <p>ADHD là một rối loạn phát triển thần kinh với những tiêu chí nhận diện và đánh giá chuyên môn cụ thể, không thể kết luận chỉ từ một vài trải nghiệm đơn lẻ.</p>
-        </div>
-        <figure class="tl-side tl-photo tl-tall" data-reveal="scale"><img src="assets/hanh-trinh/chon-the.jpg" alt="Một bạn sinh viên cầm tấm thẻ màu xanh ghi “quên đồ dùng” vừa gỡ từ tường thẻ" width="800" height="1200" loading="lazy" decoding="async"><figcaption>“Quên đồ dùng”: một trải nghiệm, chưa phải một chẩn đoán</figcaption></figure>
-      </li>
-
-      <li class="tl-item">
-        <span class="tl-dot" aria-hidden="true">06</span>
-        <div class="tl-card" data-reveal>
-          <p class="tl-when">Hướng tới</p>
-          <h3>RE:SET – Bắt đầu từ việc hiểu đúng</h3>
-          <p>Mỗi lượt tham gia, mỗi câu hỏi và mỗi cuộc trò chuyện tại booth đều đưa RE:SET đến gần hơn với mục tiêu: giúp người trẻ tiếp cận thông tin khoa học, thay đổi cách nhìn nhận và giảm bớt những định kiến xoay quanh ADHD.</p>
-          <p class="tl-belief">Khi hiểu sâu hơn về những khác biệt trong cách mỗi người suy nghĩ, tập trung và hành động, chúng ta cũng sẽ biết cách lắng nghe, thấu hiểu và hỗ trợ nhau tốt hơn.</p>
-        </div>
-        <figure class="tl-side tl-photo" data-reveal="scale"><img src="assets/hanh-trinh/khoanh-khac.jpg" alt="Nhóm bạn trẻ tạo dáng chụp ảnh cùng linh vật trước booth RE:SET" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Khoảnh khắc tại booth RE:SET</figcaption></figure>
-      </li>
-
-      <li class="tl-item tl-wide tl-last">
-        <span class="tl-dot" aria-hidden="true">→</span>
-        <div class="tl-next" data-reveal>
-          <div>
-            <p class="tl-when">Hành trình tiếp tục</p>
-            <h3>Đi lại hành trình ngay trên web</h3>
-          </div>
-          <a href="#minigame" class="btn lift">Chơi minigame “Mở khóa hệ thống”</a>
-        </div>
-      </li>
-    </ol>
+    <!-- CHẶNG 3 · RE:FOCUS -->
+    <article class="rd-stage" aria-labelledby="rd-t3">
+      <div class="rd-visual" data-reveal="scale">
+        <span class="rd-num" aria-hidden="true">3</span>
+        <figure class="rd-photo"><img src="assets/hanh-trinh/trien-lam.jpg" alt="Poster triển lãm Bước vào thế giới ADHD – Coming soon" width="900" height="900" loading="lazy" decoding="async"><figcaption>Coming soon</figcaption></figure>
+      </div>
+      <div class="rd-card" data-reveal>
+        <p class="rd-status rd-goal"><span aria-hidden="true">⚑</span> Chặng 3 · Đích đến hành trình</p>
+        <h3 id="rd-t3">RE:FOCUS <small>Triển lãm</small></h3>
+        <p class="rd-sub">“Bước vào thế giới ADHD”</p>
+        <p>Chặng cuối của lộ trình RE:SET đang được chuẩn bị. Thời gian và địa điểm triển lãm sẽ được thông báo trên fanpage và TikTok của RE:SET.</p>
+        <p class="rd-coming">Coming soon ▸</p>
+      </div>
+    </article>
   </div>
+
+  <!-- popup: bài blog recap chặng 1 -->
+  <dialog class="rd-dlg" id="rd-blog" aria-labelledby="rd-blog-t">
+    <div class="rd-dlg-bar"><span class="rd-status rd-done">RE:THINK · Blog recap</span><button type="button" class="rd-x" data-close aria-label="Đóng bài viết">✕</button></div>
+    <article class="rd-blog">
+      <p class="rd-blog-date">07–08/10/2026 · Sảnh BETA, Trường Đại học FPT cơ sở Hà Nội</p>
+      <h2 id="rd-blog-t">RE:SET mang không gian trải nghiệm ADHD đến với gần 150 sinh viên Trường Đại học FPT cơ sở Hà Nội</h2>
+      <p class="rd-blog-lead">ADHD không chỉ là câu chuyện về sự mất tập trung, hiếu động hay những lần đãng trí. Đằng sau những biểu hiện tưởng chừng quen thuộc ấy là nhiều cơ chế tâm lý và thần kinh mà không phải ai cũng thực sự hiểu rõ.</p>
+      <p>Với mong muốn đưa kiến thức khoa học về ADHD đến gần hơn với sinh viên, RE:SET tổ chức hoạt động truyền thông offline tại sảnh BETA. Booth trải nghiệm trở thành không gian để các bạn dừng lại, khám phá và nhìn nhận ADHD dưới một góc độ khoa học hơn.</p>
+      <figure><img src="assets/hanh-trinh/booth-toan-canh.jpg" alt="Toàn cảnh booth RE:SET với các tấm bảng: Tab nào đang mở, Gây nhiễu ở đâu, Mở trong bao lâu, Trải nghiệm của bạn" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Toàn cảnh booth trải nghiệm RE:SET tại sảnh BETA</figcaption></figure>
+      <h3>Từ những trải nghiệm quen thuộc đến góc nhìn mới</h3>
+      <p>Thay vì truyền tải kiến thức một chiều, RE:SET chọn tương tác trực tiếp qua các hoạt động trải nghiệm và minigame. Các bạn thử sức với những thử thách mô phỏng tình huống thường gặp trong học tập, công việc và sinh hoạt hằng ngày, từ đó nhận diện những khó khăn liên quan đến sự chú ý, khả năng tổ chức công việc và kiểm soát hành vi.</p>
+      <figure><img src="assets/hanh-trinh/booth-trai-nghiem.jpg" alt="Sinh viên đứng trước các tấm bảng của booth RE:SET, đọc và chơi minigame" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Sinh viên thử sức với các thử thách tại booth</figcaption></figure>
+      <blockquote>Liệu mất tập trung có đồng nghĩa với ADHD? Một người thường xuyên trì hoãn có chắc chắn mắc ADHD? Và chúng ta đã thực sự hiểu đúng về hội chứng này?</blockquote>
+      <h3>Lắng nghe để thấu hiểu, thay vì vội vàng gắn nhãn</h3>
+      <p>Booth là không gian cởi mở để mọi người chia sẻ trải nghiệm cá nhân và cùng nhìn lại những định kiến phổ biến. Bởi đôi khi, quên việc, khó chờ đợi hay không thể ngồi yên lại dễ bị quy kết là thiếu trách nhiệm, lười biếng hoặc không có kỷ luật.</p>
+      <p>ADHD là một rối loạn phát triển thần kinh với những tiêu chí nhận diện và đánh giá chuyên môn cụ thể, không thể kết luận chỉ từ một vài trải nghiệm đơn lẻ.</p>
+      <div class="rd-blog-pair">
+        <figure><img src="assets/hanh-trinh/chon-the.jpg" alt="Một bạn sinh viên cầm tấm thẻ màu xanh ghi “quên đồ dùng” vừa gỡ từ tường thẻ" width="800" height="1200" loading="lazy" decoding="async"><figcaption>“Quên đồ dùng”: một trải nghiệm, chưa phải một chẩn đoán</figcaption></figure>
+        <figure><img src="assets/hanh-trinh/doi-ngu.jpg" alt="Các thành viên RE:SET chụp ảnh cùng linh vật trước booth" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Đội ngũ RE:SET tại booth</figcaption></figure>
+      </div>
+      <h3>RE:SET – Bắt đầu từ việc hiểu đúng</h3>
+      <p>Mỗi lượt tham gia, mỗi câu hỏi và mỗi cuộc trò chuyện tại booth đều đưa RE:SET đến gần hơn với mục tiêu: giúp người trẻ tiếp cận thông tin khoa học, thay đổi cách nhìn nhận và giảm bớt những định kiến xoay quanh ADHD.</p>
+      <figure><img src="assets/hanh-trinh/khoanh-khac.jpg" alt="Nhóm bạn trẻ tạo dáng chụp ảnh cùng linh vật trước booth RE:SET" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Khoảnh khắc tại booth RE:SET</figcaption></figure>
+      <p class="rd-blog-end">Khi hiểu sâu hơn về những khác biệt trong cách mỗi người suy nghĩ, tập trung và hành động, chúng ta cũng sẽ biết cách lắng nghe, thấu hiểu và hỗ trợ nhau tốt hơn.</p>
+    </article>
+  </dialog>
+
+  <!-- popup: poster talkshow cỡ lớn (có mã QR đăng ký) -->
+  <dialog class="rd-dlg rd-dlg-img" id="rd-poster" aria-label="Poster talkshow RE:ACT">
+    <div class="rd-dlg-bar"><span class="rd-status rd-soon">RE:ACT · Talkshow 11/11</span><button type="button" class="rd-x" data-close aria-label="Đóng poster">✕</button></div>
+    <img src="assets/hanh-trinh/talkshow-react.jpg" alt="Poster talkshow RE:ACT – Hiểu sâu để nhìn đúng về ADHD: diễn giả ThS. Vũ Anh Quân, MC Ngọc Lan, thứ Tư 11/11/2026, 14h00–16h00, Hội trường tầng 5 Gamma, Trường Đại học FPT cơ sở Hà Nội, mã Google Meet ZMH-BUES-QAS, kèm mã QR đăng ký tham gia" width="640" height="800" loading="lazy" decoding="async">
+  </dialog>
 </section>
 
 <!-- RE:FOCUS -->
